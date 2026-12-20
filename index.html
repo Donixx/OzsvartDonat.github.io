@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donát – Villamosmérnök</title>
+  <meta name="description" content="Donát – Villamosmérnök, gyengeáramú tervező gyakornok szakmai portfóliója. AutoCAD, Revit BIM, .NET, AutoLISP és Excel VBA automatizálás." />
+  <title>Donát – Villamosmérnök | Gyengeáramú tervezés és automatizálás</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,27 +33,27 @@
        ========================================================================= */
     :root {
       --paper: #F2F0E8;
-      --sheet: #FAF9F5;
+      --sheet: #FAF9F4;
       --sheet-alt: #EAE6DC;
       --sheet-hover: #EFECE3;
       --ink: #1E2226;
       --ink-muted: #50565D;
       --ink-subtle: #737980;
-      --rule: #CEC9BC;
+      --rule: #CFCBC0;
       --rule-strong: #1F2327;
       --grid-minor: rgba(30, 34, 38, 0.032);
       --grid-major: rgba(30, 34, 38, 0.068);
 
       /* Kiemelő tus: Vörösréz / Terrakotta */
-      --accent: #A8512B;
-      --accent-rgb: 168, 81, 43;
+      --accent: #B85D2B;
+      --accent-rgb: 184, 93, 43;
       --accent-soft: rgba(var(--accent-rgb), 0.09);
       --accent-border: rgba(var(--accent-rgb), 0.42);
       --accent-ink: #FFFFFF;
 
       /* CAD Rajzlap CTB színek (világos mód) */
       --cad-bg: #FCFBF7;
-      --cad-grid: rgba(30, 34, 38, 0.06);
+      --cad-grid: rgba(30, 34, 38, 0.055);
       --cad-grid-major: rgba(30, 34, 38, 0.11);
       --cad-ink: #1B1F23;
       --cad-wall: #2A3036;
@@ -72,37 +73,37 @@
     html.dark {
       --paper: #1C2024;
       --sheet: #23282E;
-      --sheet-alt: #2A3037;
-      --sheet-hover: #303740;
+      --sheet-alt: #181C20;
+      --sheet-hover: #2C323A;
       --ink: #DCD8CE;
-      --ink-muted: #9BA3AB;
+      --ink-muted: #9AA2AC;
       --ink-subtle: #7A838D;
-      --rule: #343B44;
+      --rule: #333A42;
       --rule-strong: #5C6570;
       --grid-minor: rgba(220, 216, 206, 0.022);
       --grid-major: rgba(220, 216, 206, 0.045);
 
-      --accent: #D4825A;
-      --accent-rgb: 212, 130, 90;
+      --accent: #D48252;
+      --accent-rgb: 212, 130, 82;
       --accent-soft: rgba(var(--accent-rgb), 0.11);
       --accent-border: rgba(var(--accent-rgb), 0.45);
       --accent-ink: #181B1E;
 
       /* CAD Rajzlap Modelspace színek */
-      --cad-bg: #181C20;
-      --cad-grid: rgba(220, 216, 206, 0.038);
-      --cad-grid-major: rgba(220, 216, 206, 0.075);
+      --cad-bg: #15181C;
+      --cad-grid: rgba(220, 216, 206, 0.036);
+      --cad-grid-major: rgba(220, 216, 206, 0.072);
       --cad-ink: #CECAC0;
       --cad-wall: #96A0AA;
       --cad-muted: #7E8893;
       --cad-furn: #4D5660;
-      --cad-it: #71A6D9;
-      --cad-fire: #DE7A7A;
-      --cad-dc: #66B896;
-      --cad-bim: #D9A762;
-      --cad-auto: #B396DB;
+      --cad-it: #6BA3D6;
+      --cad-fire: #D47272;
+      --cad-dc: #5DB394;
+      --cad-bim: #D9A05B;
+      --cad-auto: #A98CD6;
       --cad-tag-bg: #1E2328;
-      --cad-dc-fill: rgba(102, 184, 150, 0.08);
+      --cad-dc-fill: rgba(93, 179, 148, 0.08);
       --cad-title-bg: #1D2227;
     }
 
@@ -265,7 +266,7 @@
       background-color: var(--accent-soft);
     }
     .supp-card {
-      transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
     .supp-card.supp-focused {
       border-color: var(--accent);
@@ -312,6 +313,7 @@
       .print-text-dark { color: #14171a !important; }
       .print-text-muted { color: #475569 !important; }
       .supp-card.supp-dimmed { opacity: 1 !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
       main { padding-top: 0 !important; padding-bottom: 0 !important; }
       section { margin-top: 1.4rem !important; break-inside: avoid; }
       .accordion-content { display: block !important; }
@@ -327,7 +329,7 @@
   <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-[100] no-print accent-bg"></div>
 
   <!-- ==================== 1. FELSŐ MŰSZAKI FEJLÉC SÁV ==================== -->
-  <header class="sticky top-0 z-50 border-b rule-border backdrop-blur-md no-print"
+  <header id="navbar" class="sticky top-0 z-50 border-b rule-border backdrop-blur-md no-print"
           style="background-color: color-mix(in srgb, var(--paper) 92%, transparent);">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <!-- Bal: Márkajelzés -->
@@ -336,7 +338,7 @@
           D.
         </span>
         <div class="leading-none">
-          <div class="text-xs sm:text-[13px] font-mono font-bold tracking-tight ink-text">DONÁT <span class="accent-text">//</span> VILLAMOSMÉRNÖK</div>
+          <div class="text-xs sm:text-[13px] font-mono font-bold tracking-tight ink-text">DONÁT <span class="accent-text">//</span> ELV &amp; BIM</div>
         </div>
       </a>
 
@@ -359,7 +361,7 @@
                 title="Gyorskeresés és parancspaletta (Ctrl+K)">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="hidden md:inline">Keresés</span>
-          <kbd class="px-1 py-0.5 sheet border rule-border text-[10px]">⌘K</kbd>
+          <kbd class="px-1 py-0.5 sheet border rule-border text-[10px]">Ctrl+K</kbd>
         </button>
 
         <button id="btn-theme-toggle" type="button"
@@ -395,7 +397,7 @@
       <a href="#kiegeszito" class="mobile-nav-link px-3 py-2 text-sm font-medium ink-text hover-sheet-alt border-l-2 border-transparent hover:border-[var(--accent)]">Háttérismeretek</a>
       <a href="#kapcsolat" class="mobile-nav-link px-3 py-2 text-sm font-medium ink-text hover-sheet-alt border-l-2 border-transparent hover:border-[var(--accent)]">Kapcsolat</a>
       <div class="pt-2 mt-1 border-t rule-border flex gap-2">
-        <button id="btn-mobile-cmd" type="button" class="flex-1 py-2 rounded-[2px] sheet-alt border rule-border text-xs font-mono ink-text">Keresés (⌘K)</button>
+        <button id="btn-mobile-cmd" type="button" class="flex-1 py-2 rounded-[2px] sheet-alt border rule-border text-xs font-mono ink-text">Keresés (Ctrl+K)</button>
         <button id="btn-mobile-print" type="button" class="flex-1 py-2 rounded-[2px] border rule-border text-xs font-medium ink-text">Önéletrajz / PDF</button>
       </div>
     </div>
@@ -404,82 +406,84 @@
   <!-- ==================== FŐ TARTALOM ==================== -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 space-y-20 sm:space-y-24">
 
-    <!-- ==================== 2. HERO SZEKCIÓ ==================== -->
+    <!-- ==================== 2. HERO SZEKCIÓ (EGYMAGAS 2 OSZLOP) ==================== -->
     <section id="attekintes" class="scroll-mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Bal oszlop: Bemutatkozás & CTA -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] text-[11px] font-mono font-medium uppercase tracking-wide border accent-border accent-bg-soft accent-text">
-            <span class="w-1.5 h-1.5 accent-bg inline-block"></span>
-            <span>Villamosmérnök • Gyengeáramú tervező gyakornok</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <!-- Bal oszlop: Bemutatkozás, CTA és alsó KPI-sor -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6 h-full">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] text-[11px] font-mono font-medium uppercase tracking-wide border accent-border accent-bg-soft accent-text">
+              <span class="w-1.5 h-1.5 accent-bg inline-block"></span>
+              <span>Villamosmérnök • Gyengeáramú tervező gyakornok</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl xl:text-[2.55rem] font-bold tracking-[-0.025em] leading-[1.13] ink-text print-text-dark">
+              Gyengeáramú rendszerek tervezése és mérnöki munkafolyamatok automatizálása.
+            </h1>
+
+            <p class="text-[15px] sm:text-base ink-muted leading-relaxed print-text-muted">
+              Villamosmérnökként adatközpontok, irodaépületek, bankfiókok, benzinkutak és egyetemek gyengeáramú rendszereinek tervezésében veszek részt AutoCAD és Revit környezetben – miközben egyedi .NET, AutoLISP, Excel VBA és AI-alapú eszközökkel gyorsítom a rajzi és dokumentációs munkafolyamatokat.
+            </p>
+
+            <!-- Létesítménytípus bélyegzősor -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Adatközpontok</span>
+              <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Irodaépületek</span>
+              <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Bankfiókok</span>
+              <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Benzinkutak</span>
+              <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Egyetemek</span>
+            </div>
+
+            <!-- CTA gombok -->
+            <div class="flex flex-wrap items-center gap-2.5 no-print">
+              <a href="#kapcsolat"
+                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] text-sm font-semibold accent-bg hover:brightness-110 transition">
+                <span>Kapcsolatfelvétel</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <button id="btn-hero-copy" type="button"
+                      class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[2px] text-xs font-mono sheet border rule-strong-border ink-text hover-accent-border transition">
+                <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="1"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>donat768@gmail.com</span>
+              </button>
+              <button id="btn-hero-print" type="button"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[2px] text-xs font-semibold sheet border rule-border ink-muted hover-ink-border hover-sheet-alt transition">
+                <span>Önéletrajz nézet (PDF)</span>
+              </button>
+            </div>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl xl:text-[2.65rem] font-bold tracking-[-0.025em] leading-[1.12] ink-text print-text-dark">
-            Gyengeáramú tervezés, <span class="underline decoration-2 underline-offset-4" style="text-decoration-color: var(--accent);">CAD/BIM</span> és <span class="font-mono text-[0.9em] accent-text">.NET / AutoLISP</span> alapú automatizálás.
-          </h1>
-
-          <p class="text-[15px] sm:text-base ink-muted leading-relaxed print-text-muted">
-            Villamosmérnökként adatközpontok, irodaépületek, bankfiókok, benzinkutak és egyetemek gyengeáramú rendszereinek tervezésében veszek részt AutoCAD és Revit környezetben – miközben egyedi .NET, AutoLISP, Excel VBA és AI-alapú eszközökkel gyorsítom a rajzi és dokumentációs munkafolyamatokat.
-          </p>
-
-          <!-- Létesítménytípus bélyegző-sor -->
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-            <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Adatközpontok</span>
-            <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Irodaépületek</span>
-            <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Bankfiókok</span>
-            <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Benzinkutak</span>
-            <span class="px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">Egyetemek</span>
-          </div>
-
-          <!-- CTA gombok -->
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <a href="#fejlesztesek"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] text-sm font-semibold accent-bg hover:brightness-110 transition">
-              <span>Fejlesztések megtekintése</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <button id="btn-hero-copy" type="button"
-                    class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[2px] text-xs font-mono sheet border rule-strong-border ink-text hover-accent-border transition">
-              <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="1"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span>donat768@gmail.com</span>
-            </button>
-            <button id="btn-hero-print" type="button"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[2px] text-xs font-semibold sheet border rule-border ink-muted hover-ink-border hover-sheet-alt transition">
-              <span>PDF / Nyomtatás</span>
-            </button>
-          </div>
-
-          <!-- 4 kompakt KPI mutató -->
+          <!-- 4 HR/mérnöki KPI mutató (oszlop aljához igazítva) -->
           <div class="grid grid-cols-2 sm:grid-cols-4 border rule-border sheet divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule)]">
             <div class="print-card p-3">
-              <div class="text-base font-bold font-mono accent-text">9 db</div>
-              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">gyengeáramú alrendszer</div>
+              <div class="text-sm font-bold font-mono accent-text">9 alrendszer</div>
+              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">Strukturált hálózattól a CO-rendszerig</div>
             </div>
             <div class="print-card p-3">
-              <div class="text-[12.5px] font-bold font-mono ink-text">.NET / LISP</div>
-              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">és Excel VBA automatizálás</div>
+              <div class="text-sm font-bold font-mono ink-text">5 szektor</div>
+              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">DC, iroda, bank, benzinkút, egyetem</div>
             </div>
             <div class="print-card p-3">
-              <div class="text-[12.5px] font-bold font-mono ink-text">CAD / BIM</div>
-              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">AutoCAD és Revit 3D</div>
+              <div class="text-[12.5px] font-bold font-mono ink-text">.NET / LISP / VBA</div>
+              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">Egyedi CAD és Excel automatizálás</div>
             </div>
             <div class="print-card p-3">
-              <div class="text-[12.5px] font-bold font-mono ink-text">5 szektor</div>
-              <div class="text-[10px] ink-muted leading-snug mt-0.5">DC, iroda, bank, benzinkút, egyetem</div>
+              <div class="text-[12.5px] font-bold font-mono ink-text">AutoCAD &amp; Revit</div>
+              <div class="text-[10.5px] ink-muted leading-snug mt-0.5">2D kiviteli tervek és 3D BIM</div>
             </div>
           </div>
         </div>
 
-        <!-- Jobb oszlop: Méretarányos, ISO 5457 Interaktív CAD / BIM Rétegkezelő -->
-        <div class="lg:col-span-7">
-          <div class="print-card draft-frame sheet p-4 sm:p-5">
+        <!-- Jobb oszlop: Méretarányos, ISO 5457 Interaktív CAD/BIM Rétegkezelő -->
+        <div class="lg:col-span-7 flex flex-col h-full">
+          <div class="print-card draft-frame sheet p-4 sm:p-5 flex flex-col h-full">
             <div class="flex flex-wrap items-start justify-between gap-2 pb-3 mb-3 border-b rule-border">
               <div>
                 <h2 class="text-sm font-bold ink-text uppercase tracking-wide font-mono">Interaktív CAD/BIM rétegkezelő</h2>
-                <p class="text-xs ink-muted mt-0.5">Kapcsold ki vagy be a szakági és automatizálási rétegeket a méretarányos alaprajzon.</p>
+                <p class="text-xs ink-muted mt-0.5">Kapcsold ki vagy be a szakági és automatizálási rétegeket a méretarányos sematikus alaprajzon.</p>
               </div>
               <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">
-                M 1:100 • DWG/RVT
+                M 1:100 • DWG / RVT
               </span>
             </div>
 
@@ -507,9 +511,9 @@
               </button>
             </div>
 
-            <!-- Valódi méretarányos SVG tervlap (1 px = 40 mm, 25 600 × 8 000 mm) -->
-            <div class="relative border rule-strong-border overflow-hidden" style="background-color: var(--cad-bg);">
-              <svg id="cad-svg" viewBox="0 0 760 390" class="w-full h-auto block cursor-crosshair select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Méretarányos gyengeáramú CAD és BIM alaprajz">
+            <!-- Valódi méretarányos SVG tervlap (1 px = 40 mm, 25 600 × 8 000 mm -> 640 × 200 px) -->
+            <div class="relative border rule-strong-border overflow-hidden flex-1 flex items-center justify-center p-2 sm:p-3" style="background-color: var(--cad-bg);">
+              <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" class="w-full h-auto block cursor-crosshair select-none" role="img" aria-label="Méretarányos gyengeáramú CAD és BIM alaprajz">
                 <defs>
                   <pattern id="cadSubGrid" width="20" height="20" patternUnits="userSpaceOnUse">
                     <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--cad-grid)" stroke-width="0.6" />
@@ -526,325 +530,328 @@
                   </pattern>
                 </defs>
 
-                <rect width="760" height="390" fill="url(#cadMajorGrid)" />
+                <rect width="960" height="460" fill="url(#cadMajorGrid)" />
 
-                <!-- ISO 5457 Külső és belső rajzkeret + zónajelölők -->
+                <!-- ISO 5457 Külső és belső rajzkeret + zónajelölők (1–4, A–C) -->
                 <g>
-                  <rect x="10" y="10" width="740" height="370" fill="none" stroke="var(--cad-ink)" stroke-width="1.3" />
-                  <rect x="24" y="24" width="712" height="342" fill="none" stroke="var(--cad-ink)" stroke-width="0.9" />
-                  <line x1="202" y1="10" x2="202" y2="24" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="380" y1="10" x2="380" y2="24" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="558" y1="10" x2="558" y2="24" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="202" y1="366" x2="202" y2="380" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="380" y1="366" x2="380" y2="380" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="558" y1="366" x2="558" y2="380" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="10" y1="138" x2="24" y2="138" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="10" y1="252" x2="24" y2="252" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="736" y1="138" x2="750" y2="138" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <line x1="736" y1="252" x2="750" y2="252" stroke="var(--cad-ink)" stroke-width="0.8" />
-                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">
-                    <text x="113" y="20">1</text><text x="291" y="20">2</text><text x="469" y="20">3</text><text x="647" y="20">4</text>
-                    <text x="113" y="376">1</text><text x="291" y="376">2</text><text x="469" y="376">3</text><text x="647" y="376">4</text>
-                    <text x="17" y="84">A</text><text x="17" y="198">B</text><text x="17" y="312">C</text>
-                    <text x="743" y="84">A</text><text x="743" y="198">B</text><text x="743" y="312">C</text>
+                  <rect x="12" y="12" width="936" height="436" fill="none" stroke="var(--cad-ink)" stroke-width="1.4" />
+                  <rect x="28" y="28" width="904" height="404" fill="none" stroke="var(--cad-ink)" stroke-width="0.9" />
+                  <line x1="254" y1="12" x2="254" y2="28" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="480" y1="12" x2="480" y2="28" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="706" y1="12" x2="706" y2="28" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="254" y1="432" x2="254" y2="448" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="480" y1="432" x2="480" y2="448" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="706" y1="432" x2="706" y2="448" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="12" y1="162" x2="28" y2="162" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="12" y1="298" x2="28" y2="298" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="932" y1="162" x2="948" y2="162" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="932" y1="298" x2="948" y2="298" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">
+                    <text x="141" y="23">1</text><text x="367" y="23">2</text><text x="593" y="23">3</text><text x="819" y="23">4</text>
+                    <text x="141" y="443">1</text><text x="367" y="443">2</text><text x="593" y="443">3</text><text x="819" y="443">4</text>
+                    <text x="20" y="98">A</text><text x="20" y="232">B</text><text x="20" y="368">C</text>
+                    <text x="940" y="98">A</text><text x="940" y="232">B</text><text x="940" y="368">C</text>
                   </g>
                 </g>
 
-                <!-- 1. ALAPRAJZ (640 × 200 px = 25 600 × 8 000 mm; x=68..708, y=76..276) -->
+                <!-- 1. ALAPRAJZ (640 × 200 px = 25 600 × 8 000 mm; x=160..800, y=104..304) -->
                 <g id="layer-alaprajz" class="cad-layer">
-                  <!-- Külső teherhordó falak (déli kétszárnyú főbejárat x=382..434) -->
-                  <path d="M 68 76 L 708 76 L 708 276 L 434 276 M 382 276 L 68 276 L 68 76" fill="none" stroke="var(--cad-wall)" stroke-width="3.2" />
-                  <path d="M 71 79 L 705 79 L 705 273 L 434 273 M 382 273 L 71 273 L 71 79" fill="none" stroke="var(--cad-wall)" stroke-width="0.7" />
+                  <!-- Külső teherhordó falak (déli kétszárnyú főbejárat x=474..526) -->
+                  <path d="M 160 104 L 800 104 L 800 304 L 526 304 M 474 304 L 160 304 L 160 104" fill="none" stroke="var(--cad-wall)" stroke-width="3.4" />
+                  <path d="M 163 107 L 797 107 L 797 301 L 526 301 M 474 301 L 163 301 L 163 107" fill="none" stroke="var(--cad-wall)" stroke-width="0.7" />
 
                   <!-- Északi ablaknyílások az irodatérben -->
                   <g stroke="var(--cad-wall)" stroke-width="1.2" fill="var(--cad-bg)">
-                    <rect x="108" y="73" width="60" height="6" />
-                    <line x1="108" y1="76" x2="168" y2="76" stroke-width="0.7" />
-                    <rect x="218" y="73" width="60" height="6" />
-                    <line x1="218" y1="76" x2="278" y2="76" stroke-width="0.7" />
+                    <rect x="204" y="101" width="66" height="6" />
+                    <line x1="204" y1="104" x2="270" y2="104" stroke-width="0.7" />
+                    <rect x="316" y="101" width="66" height="6" />
+                    <line x1="316" y1="104" x2="382" y2="104" stroke-width="0.7" />
                   </g>
 
-                  <!-- Déli kétszárnyú főbejárat (x=382..434) -->
-                  <line x1="382" y1="276" x2="382" y2="250" stroke="var(--cad-wall)" stroke-width="1.2" />
-                  <path d="M 382 250 A 26 26 0 0 1 408 276" fill="none" stroke="var(--cad-muted)" stroke-width="0.8" stroke-dasharray="3 2" />
-                  <line x1="434" y1="276" x2="434" y2="250" stroke="var(--cad-wall)" stroke-width="1.2" />
-                  <path d="M 434 250 A 26 26 0 0 0 408 276" fill="none" stroke="var(--cad-muted)" stroke-width="0.8" stroke-dasharray="3 2" />
+                  <!-- Déli kétszárnyú főbejárat (x=474..526) -->
+                  <line x1="474" y1="304" x2="474" y2="278" stroke="var(--cad-wall)" stroke-width="1.3" />
+                  <path d="M 474 278 A 26 26 0 0 1 500 304" fill="none" stroke="var(--cad-muted)" stroke-width="0.85" stroke-dasharray="3 2" />
+                  <line x1="526" y1="304" x2="526" y2="278" stroke="var(--cad-wall)" stroke-width="1.3" />
+                  <path d="M 526 278 A 26 26 0 0 0 500 304" fill="none" stroke="var(--cad-muted)" stroke-width="0.85" stroke-dasharray="3 2" />
 
-                  <!-- Válaszfal 1 (x=328, 10 400 mm; ajtó y=194..224) -->
-                  <line x1="328" y1="76" x2="328" y2="194" stroke="var(--cad-wall)" stroke-width="2.6" />
-                  <line x1="328" y1="224" x2="328" y2="276" stroke="var(--cad-wall)" stroke-width="2.6" />
-                  <line x1="328" y1="194" x2="358" y2="194" stroke="var(--cad-wall)" stroke-width="1.2" />
-                  <path d="M 358 194 A 30 30 0 0 1 328 224" fill="none" stroke="var(--cad-muted)" stroke-width="0.8" stroke-dasharray="3 2" />
+                  <!-- Válaszfal 1 (x=420, 10 400 mm; ajtó y=224..254) -->
+                  <line x1="420" y1="104" x2="420" y2="224" stroke="var(--cad-wall)" stroke-width="2.8" />
+                  <line x1="420" y1="254" x2="420" y2="304" stroke="var(--cad-wall)" stroke-width="2.8" />
+                  <line x1="420" y1="224" x2="450" y2="224" stroke="var(--cad-wall)" stroke-width="1.3" />
+                  <path d="M 450 224 A 30 30 0 0 1 420 254" fill="none" stroke="var(--cad-muted)" stroke-width="0.85" stroke-dasharray="3 2" />
 
-                  <!-- Válaszfal 2 (x=488, +6 400 mm; DC ajtó y=194..224) -->
-                  <line x1="488" y1="76" x2="488" y2="194" stroke="var(--cad-wall)" stroke-width="2.6" />
-                  <line x1="488" y1="224" x2="488" y2="276" stroke="var(--cad-wall)" stroke-width="2.6" />
-                  <line x1="488" y1="194" x2="458" y2="194" stroke="var(--cad-wall)" stroke-width="1.2" />
-                  <path d="M 458 194 A 30 30 0 0 0 488 224" fill="none" stroke="var(--cad-muted)" stroke-width="0.8" stroke-dasharray="3 2" />
+                  <!-- Válaszfal 2 (x=580, +6 400 mm; DC ajtó y=224..254) -->
+                  <line x1="580" y1="104" x2="580" y2="224" stroke="var(--cad-wall)" stroke-width="2.8" />
+                  <line x1="580" y1="254" x2="580" y2="304" stroke="var(--cad-wall)" stroke-width="2.8" />
+                  <line x1="580" y1="224" x2="550" y2="224" stroke="var(--cad-wall)" stroke-width="1.3" />
+                  <path d="M 550 224 A 30 30 0 0 0 580 254" fill="none" stroke="var(--cad-muted)" stroke-width="0.85" stroke-dasharray="3 2" />
 
                   <!-- Vasbeton pillérek -->
                   <g fill="var(--cad-wall)">
-                    <rect x="63" y="71" width="10" height="10" />
-                    <rect x="323" y="71" width="10" height="10" />
-                    <rect x="483" y="71" width="10" height="10" />
-                    <rect x="703" y="71" width="10" height="10" />
-                    <rect x="63" y="271" width="10" height="10" />
-                    <rect x="323" y="271" width="10" height="10" />
-                    <rect x="483" y="271" width="10" height="10" />
-                    <rect x="703" y="271" width="10" height="10" />
+                    <rect x="155" y="99" width="10" height="10" />
+                    <rect x="415" y="99" width="10" height="10" />
+                    <rect x="575" y="99" width="10" height="10" />
+                    <rect x="795" y="99" width="10" height="10" />
+                    <rect x="155" y="299" width="10" height="10" />
+                    <rect x="415" y="299" width="10" height="10" />
+                    <rect x="575" y="299" width="10" height="10" />
+                    <rect x="795" y="299" width="10" height="10" />
                   </g>
 
                   <!-- Vízszintes méretlánc (25 600 mm = 10 400 | 6 400 | 8 800) -->
-                  <g stroke="var(--cad-muted)" stroke-width="0.8">
-                    <line x1="68" y1="38" x2="708" y2="38" />
-                    <line x1="68" y1="32" x2="68" y2="66" />
-                    <line x1="708" y1="32" x2="708" y2="66" />
-                    <line x1="64" y1="42" x2="72" y2="34" stroke-width="1.3" />
-                    <line x1="704" y1="42" x2="712" y2="34" stroke-width="1.3" />
+                  <g stroke="var(--cad-muted)" stroke-width="0.85">
+                    <line x1="160" y1="54" x2="800" y2="54" />
+                    <line x1="160" y1="46" x2="160" y2="94" />
+                    <line x1="800" y1="46" x2="800" y2="94" />
+                    <line x1="156" y1="58" x2="164" y2="50" stroke-width="1.4" />
+                    <line x1="796" y1="58" x2="804" y2="50" stroke-width="1.4" />
 
-                    <line x1="68" y1="54" x2="708" y2="54" />
-                    <line x1="328" y1="48" x2="328" y2="66" />
-                    <line x1="488" y1="48" x2="488" y2="66" />
-                    <line x1="64" y1="58" x2="72" y2="50" stroke-width="1.3" />
-                    <line x1="324" y1="58" x2="332" y2="50" stroke-width="1.3" />
-                    <line x1="484" y1="58" x2="492" y2="50" stroke-width="1.3" />
-                    <line x1="704" y1="58" x2="712" y2="50" stroke-width="1.3" />
+                    <line x1="160" y1="76" x2="800" y2="76" />
+                    <line x1="420" y1="68" x2="420" y2="94" />
+                    <line x1="580" y1="68" x2="580" y2="94" />
+                    <line x1="156" y1="80" x2="164" y2="72" stroke-width="1.4" />
+                    <line x1="416" y1="80" x2="424" y2="72" stroke-width="1.4" />
+                    <line x1="576" y1="80" x2="584" y2="72" stroke-width="1.4" />
+                    <line x1="796" y1="80" x2="804" y2="72" stroke-width="1.4" />
 
                     <!-- Bal oldali függőleges méretlánc (8 000 mm) -->
-                    <line x1="46" y1="76" x2="46" y2="276" />
-                    <line x1="40" y1="76" x2="58" y2="76" />
-                    <line x1="40" y1="276" x2="58" y2="276" />
-                    <line x1="42" y1="80" x2="50" y2="72" stroke-width="1.3" />
-                    <line x1="42" y1="280" x2="50" y2="272" stroke-width="1.3" />
+                    <line x1="126" y1="104" x2="126" y2="304" />
+                    <line x1="118" y1="104" x2="148" y2="104" />
+                    <line x1="118" y1="304" x2="148" y2="304" />
+                    <line x1="122" y1="108" x2="130" y2="100" stroke-width="1.4" />
+                    <line x1="122" y1="308" x2="130" y2="300" stroke-width="1.4" />
                   </g>
-                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">
-                    <text x="388" y="35">25 600 mm</text>
-                    <text x="198" y="51">10 400</text>
-                    <text x="408" y="51">6 400</text>
-                    <text x="598" y="51">8 800</text>
-                    <text x="42" y="176" transform="rotate(-90 42 176)">8 000 mm</text>
+                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">
+                    <text x="480" y="49">25 600 mm</text>
+                    <text x="290" y="71">10 400</text>
+                    <text x="500" y="71">6 400</text>
+                    <text x="690" y="71">8 800</text>
+                    <text x="119" y="204" transform="rotate(-90 119 204)">8 000 mm</text>
                   </g>
 
                   <!-- Helyiség megnevezések -->
-                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="8" letter-spacing="0.04em">
-                    <text x="80" y="94">01 / IRODATÉR &amp; MUNKAÁLLOMÁSOK</text>
-                    <text x="340" y="94">02 / KÖZLEKEDŐ &amp; ACS</text>
-                    <text x="500" y="94">03 / ADATKÖZPONT (DC-01)</text>
+                  <g fill="var(--cad-muted)" font-family="IBM Plex Mono" font-size="8.8" letter-spacing="0.04em">
+                    <text x="172" y="122">01 / IRODATÉR &amp; MUNKAÁLLOMÁSOK</text>
+                    <text x="430" y="122">02 / KÖZLEKEDŐ &amp; BELÉPTETÉS</text>
+                    <text x="592" y="122">03 / ADATKÖZPONT (DC-01)</text>
                   </g>
 
                   <!-- Munkaasztalok -->
-                  <g fill="none" stroke="var(--cad-furn)" stroke-width="0.9">
-                    <rect x="92" y="114" width="66" height="26" />
-                    <path d="M 115 114 Q 125 106 135 114" />
-                    <rect x="196" y="114" width="66" height="26" />
-                    <path d="M 219 114 Q 229 106 239 114" />
-                    <rect x="92" y="226" width="66" height="26" />
-                    <path d="M 115 252 Q 125 260 135 252" />
-                    <rect x="196" y="226" width="66" height="26" />
-                    <path d="M 219 252 Q 229 260 239 252" />
+                  <g fill="none" stroke="var(--cad-furn)" stroke-width="1">
+                    <rect x="184" y="142" width="68" height="26" />
+                    <path d="M 208 142 Q 218 134 228 142" />
+                    <rect x="290" y="142" width="68" height="26" />
+                    <path d="M 314 142 Q 324 134 334 142" />
+                    <rect x="184" y="254" width="68" height="26" />
+                    <path d="M 208 280 Q 218 288 228 280" />
+                    <rect x="290" y="254" width="68" height="26" />
+                    <path d="M 314 280 Q 324 288 334 280" />
                   </g>
                 </g>
 
                 <!-- 2. GYENGEÁRAM -->
                 <g id="layer-gyengearam" class="cad-layer">
                   <!-- Létrás kábeltálca (R-01 csatlakozókarimával) -->
-                  <line x1="96" y1="168" x2="528" y2="168" stroke="var(--cad-it)" stroke-width="1.6" />
-                  <line x1="96" y1="178" x2="528" y2="178" stroke="var(--cad-it)" stroke-width="1.6" />
-                  <line x1="528" y1="165" x2="528" y2="181" stroke="var(--cad-it)" stroke-width="2" />
-                  <g stroke="var(--cad-it)" stroke-width="0.7" stroke-opacity="0.7">
-                    <line x1="112" y1="168" x2="112" y2="178" /><line x1="132" y1="168" x2="132" y2="178" />
-                    <line x1="152" y1="168" x2="152" y2="178" /><line x1="172" y1="168" x2="172" y2="178" />
-                    <line x1="192" y1="168" x2="192" y2="178" /><line x1="212" y1="168" x2="212" y2="178" />
-                    <line x1="232" y1="168" x2="232" y2="178" /><line x1="252" y1="168" x2="252" y2="178" />
-                    <line x1="272" y1="168" x2="272" y2="178" /><line x1="292" y1="168" x2="292" y2="178" />
-                    <line x1="352" y1="168" x2="352" y2="178" /><line x1="372" y1="168" x2="372" y2="178" />
-                    <line x1="392" y1="168" x2="392" y2="178" /><line x1="412" y1="168" x2="412" y2="178" />
-                    <line x1="432" y1="168" x2="432" y2="178" /><line x1="452" y1="168" x2="452" y2="178" />
-                    <line x1="508" y1="168" x2="508" y2="178" />
+                  <line x1="188" y1="196" x2="620" y2="196" stroke="var(--cad-it)" stroke-width="1.7" />
+                  <line x1="188" y1="206" x2="620" y2="206" stroke="var(--cad-it)" stroke-width="1.7" />
+                  <line x1="620" y1="192" x2="620" y2="210" stroke="var(--cad-it)" stroke-width="2.2" />
+                  <g stroke="var(--cad-it)" stroke-width="0.75" stroke-opacity="0.72">
+                    <line x1="204" y1="196" x2="204" y2="206" /><line x1="224" y1="196" x2="224" y2="206" />
+                    <line x1="244" y1="196" x2="244" y2="206" /><line x1="264" y1="196" x2="264" y2="206" />
+                    <line x1="284" y1="196" x2="284" y2="206" /><line x1="304" y1="196" x2="304" y2="206" />
+                    <line x1="324" y1="196" x2="324" y2="206" /><line x1="344" y1="196" x2="344" y2="206" />
+                    <line x1="364" y1="196" x2="364" y2="206" /><line x1="384" y1="196" x2="384" y2="206" />
+                    <line x1="444" y1="196" x2="444" y2="206" /><line x1="464" y1="196" x2="464" y2="206" />
+                    <line x1="484" y1="196" x2="484" y2="206" /><line x1="504" y1="196" x2="504" y2="206" />
+                    <line x1="524" y1="196" x2="524" y2="206" /><line x1="544" y1="196" x2="544" y2="206" />
+                    <line x1="600" y1="196" x2="600" y2="206" />
                   </g>
 
                   <!-- IT leágazások és RJ45 háromszögek -->
-                  <path d="M 125 140 L 125 168 M 229 140 L 229 168 M 125 178 L 125 226 M 229 178 L 229 226"
-                        fill="none" stroke="var(--cad-it)" stroke-width="1" stroke-dasharray="3 2" />
-                  <g fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.3">
-                    <polygon points="125,134 119,144 131,144" />
-                    <polygon points="229,134 223,144 235,144" />
-                    <polygon points="125,232 119,222 131,222" />
-                    <polygon points="229,232 223,222 235,222" />
+                  <path d="M 218 168 L 218 196 M 324 168 L 324 196 M 218 206 L 218 254 M 324 206 L 324 254"
+                        fill="none" stroke="var(--cad-it)" stroke-width="1.05" stroke-dasharray="3 2" />
+                  <g fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.35">
+                    <polygon points="218,162 212,172 224,172" />
+                    <polygon points="324,162 318,172 330,172" />
+                    <polygon points="218,260 212,250 224,250" />
+                    <polygon points="324,260 318,250 330,250" />
                   </g>
 
-                  <!-- TJR-hurok mindhárom helyiségen át (4 eszköz: H01-01..04) -->
-                  <path d="M 178 104 L 606 104 L 606 112 M 408 104 L 408 152 M 178 104 L 178 260 L 344 260 L 344 240"
-                        fill="none" stroke="var(--cad-fire)" stroke-width="1.15" stroke-dasharray="7 3 1.5 3" />
-                  <!-- 3 optikai füstérzékelő + 1 kézi jelzésadó (K) -->
-                  <g stroke="var(--cad-fire)" stroke-width="1.2">
-                    <g transform="translate(178,104)">
+                  <!-- TJR-hurok mindhárom helyiségen át (4 optikai füstérzékelő + K kézi jelzésadó) -->
+                  <path d="M 271 134 L 700 134 L 700 142 M 500 134 L 500 180 M 271 134 L 271 290 L 434 290 L 434 270"
+                        fill="none" stroke="var(--cad-fire)" stroke-width="1.2" stroke-dasharray="7 3 1.5 3" />
+                  <g stroke="var(--cad-fire)" stroke-width="1.25">
+                    <g transform="translate(271,134)">
                       <circle r="5.5" fill="var(--cad-bg)" />
                       <line x1="-3.8" y1="-3.8" x2="3.8" y2="3.8" /><line x1="3.8" y1="-3.8" x2="-3.8" y2="3.8" />
                     </g>
-                    <g transform="translate(408,104)">
+                    <g transform="translate(500,134)">
                       <circle r="5.5" fill="var(--cad-bg)" />
                       <line x1="-3.8" y1="-3.8" x2="3.8" y2="3.8" /><line x1="3.8" y1="-3.8" x2="-3.8" y2="3.8" />
                     </g>
-                    <g transform="translate(606,104)">
+                    <g transform="translate(700,134)">
+                      <circle r="5.5" fill="var(--cad-bg)" />
+                      <line x1="-3.8" y1="-3.8" x2="3.8" y2="3.8" /><line x1="3.8" y1="-3.8" x2="-3.8" y2="3.8" />
+                    </g>
+                    <g transform="translate(271,290)">
                       <circle r="5.5" fill="var(--cad-bg)" />
                       <line x1="-3.8" y1="-3.8" x2="3.8" y2="3.8" /><line x1="3.8" y1="-3.8" x2="-3.8" y2="3.8" />
                     </g>
                     <!-- Kézi jelzésadó (K) az 01 ajtó mellett -->
-                    <rect x="336" y="230" width="12" height="12" fill="var(--cad-bg)" />
-                    <text x="342" y="239" text-anchor="middle" font-family="IBM Plex Mono" font-size="7.5" font-weight="700" fill="var(--cad-fire)" stroke="none">K</text>
+                    <rect x="428" y="258" width="12" height="12" fill="var(--cad-bg)" />
+                    <text x="434" y="267" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" font-weight="700" fill="var(--cad-fire)" stroke="none">K</text>
                   </g>
 
                   <!-- CCTV kamera a közlekedő jobb falán (ütközésmentes látószög) -->
-                  <polygon points="480,256 364,200 364,252" fill="url(#cctvHatch)" stroke="var(--cad-it)" stroke-width="0.9" stroke-dasharray="3 2" />
-                  <g transform="translate(480,256) rotate(165)">
-                    <rect x="-5" y="-3.5" width="10" height="7" fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.3" />
+                  <polygon points="572,286 456,228 456,282" fill="url(#cctvHatch)" stroke="var(--cad-it)" stroke-width="0.95" stroke-dasharray="3 2" />
+                  <g transform="translate(572,286) rotate(165)">
+                    <rect x="-5" y="-3.5" width="10" height="7" fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.35" />
                     <polygon points="5,-2 9,-4 9,4 5,2" fill="var(--cad-it)" />
                   </g>
 
                   <!-- Beléptető (ACS) kártyaolvasó a DC-01 ajtónál -->
-                  <rect x="475" y="229" width="7" height="11" fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.2" />
-                  <line x1="482" y1="234.5" x2="488" y2="234.5" stroke="var(--cad-it)" stroke-width="1" />
+                  <rect x="567" y="258" width="7" height="12" fill="var(--cad-bg)" stroke="var(--cad-it)" stroke-width="1.25" />
+                  <line x1="574" y1="264" x2="580" y2="264" stroke="var(--cad-it)" stroke-width="1" />
                 </g>
 
                 <!-- 3. ADATKÖZPONT (DC-01) -->
                 <g id="layer-dc" class="cad-layer">
-                  <rect x="514" y="114" width="176" height="146" fill="url(#raisedFloor)" stroke="var(--cad-dc)" stroke-width="1.2" />
-                  <rect x="514" y="114" width="176" height="146" fill="var(--cad-dc-fill)" stroke="none" />
+                  <rect x="606" y="142" width="178" height="148" fill="url(#raisedFloor)" stroke="var(--cad-dc)" stroke-width="1.25" />
+                  <rect x="606" y="142" width="178" height="148" fill="var(--cad-dc-fill)" stroke="none" />
 
-                  <g stroke="var(--cad-dc)" stroke-width="1.2" fill="var(--cad-bg)">
-                    <rect x="528" y="128" width="40" height="66" />
-                    <line x1="528" y1="128" x2="568" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
-                    <line x1="568" y1="128" x2="528" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
+                  <g stroke="var(--cad-dc)" stroke-width="1.25" fill="var(--cad-bg)">
+                    <rect x="620" y="156" width="40" height="66" />
+                    <line x1="620" y1="156" x2="660" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
+                    <line x1="660" y1="156" x2="620" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
 
-                    <rect x="582" y="128" width="40" height="66" />
-                    <line x1="582" y1="128" x2="622" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
-                    <line x1="622" y1="128" x2="582" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
+                    <rect x="674" y="156" width="40" height="66" />
+                    <line x1="674" y1="156" x2="714" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
+                    <line x1="714" y1="156" x2="674" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
 
-                    <rect x="636" y="128" width="40" height="66" />
-                    <line x1="636" y1="128" x2="676" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
-                    <line x1="676" y1="128" x2="636" y2="194" stroke-opacity="0.45" stroke-width="0.8" />
+                    <rect x="728" y="156" width="40" height="66" />
+                    <line x1="728" y1="156" x2="768" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
+                    <line x1="768" y1="156" x2="728" y2="222" stroke-opacity="0.45" stroke-width="0.8" />
                   </g>
-                  <g fill="var(--cad-dc)" font-family="IBM Plex Mono" font-size="8.2" font-weight="600" text-anchor="middle">
-                    <rect x="534" y="155" width="28" height="12" fill="var(--cad-bg)" /><text x="548" y="164">R-01</text>
-                    <rect x="588" y="155" width="28" height="12" fill="var(--cad-bg)" /><text x="602" y="164">R-02</text>
-                    <rect x="642" y="155" width="28" height="12" fill="var(--cad-bg)" /><text x="656" y="164">R-03</text>
+                  <g fill="var(--cad-dc)" font-family="IBM Plex Mono" font-size="8.6" font-weight="600" text-anchor="middle">
+                    <rect x="626" y="183" width="28" height="12" fill="var(--cad-bg)" /><text x="640" y="192">R-01</text>
+                    <rect x="680" y="183" width="28" height="12" fill="var(--cad-bg)" /><text x="694" y="192">R-02</text>
+                    <rect x="734" y="183" width="28" height="12" fill="var(--cad-bg)" /><text x="748" y="192">R-03</text>
                   </g>
 
                   <!-- Redundáns A / B gerinc -->
-                  <path d="M 528 173 L 522 173 L 522 212 L 656 212 L 656 194" fill="none" stroke="var(--cad-dc)" stroke-width="1.3" />
-                  <path d="M 548 194 L 548 220 L 602 220 L 602 194" fill="none" stroke="var(--cad-dc)" stroke-width="1.1" stroke-dasharray="4 2" />
+                  <path d="M 620 201 L 614 201 L 614 240 L 748 240 L 748 222" fill="none" stroke="var(--cad-dc)" stroke-width="1.3" />
+                  <path d="M 640 222 L 640 248 L 694 248 L 694 222" fill="none" stroke="var(--cad-dc)" stroke-width="1.15" stroke-dasharray="4 2" />
                 </g>
 
                 <!-- 4. BIM 3D CSOMÓPONTOK -->
                 <g id="layer-bim" class="cad-layer">
-                  <g stroke="var(--cad-bim)" stroke-width="1.3" fill="var(--cad-bg)">
-                    <rect x="321" y="166" width="14" height="14" />
-                    <line x1="318" y1="173" x2="338" y2="173" stroke-width="0.9" />
-                    <line x1="328" y1="163" x2="328" y2="183" stroke-width="0.9" />
+                  <g stroke="var(--cad-bim)" stroke-width="1.35" fill="var(--cad-bg)">
+                    <rect x="413" y="194" width="14" height="14" />
+                    <line x1="410" y1="201" x2="430" y2="201" stroke-width="0.9" />
+                    <line x1="420" y1="191" x2="420" y2="211" stroke-width="0.9" />
 
-                    <rect x="481" y="166" width="14" height="14" />
-                    <line x1="478" y1="173" x2="498" y2="173" stroke-width="0.9" />
-                    <line x1="488" y1="163" x2="488" y2="183" stroke-width="0.9" />
+                    <rect x="573" y="194" width="14" height="14" />
+                    <line x1="570" y1="201" x2="590" y2="201" stroke-width="0.9" />
+                    <line x1="580" y1="191" x2="580" y2="211" stroke-width="0.9" />
                   </g>
-                  <g font-family="IBM Plex Mono" font-size="7.6" fill="var(--cad-bim)" font-weight="600">
-                    <text x="339" y="154">BIM-FW-01</text>
-                    <polyline points="333,166 339,156 385,156" fill="none" stroke="var(--cad-bim)" stroke-width="0.7" />
-                    <text x="424" y="154">BIM-FW-02</text>
-                    <polyline points="482,166 476,156 424,156" fill="none" stroke="var(--cad-bim)" stroke-width="0.7" />
+                  <g font-family="IBM Plex Mono" font-size="8.2" fill="var(--cad-bim)" font-weight="600">
+                    <text x="431" y="182">BIM-FW-01</text>
+                    <polyline points="425,194 431,184 480,184" fill="none" stroke="var(--cad-bim)" stroke-width="0.75" />
+                    <text x="515" y="182">BIM-FW-02</text>
+                    <polyline points="574,194 568,184 515,184" fill="none" stroke="var(--cad-bim)" stroke-width="0.75" />
                   </g>
                   <!-- Szintkotta az irodatér szabad sávjában (magyar tizedesvessző) -->
-                  <g transform="translate(274,200)" font-family="IBM Plex Mono" font-size="7.4" fill="var(--cad-bim)">
-                    <polygon points="0,0 -4,-6 4,-6" fill="var(--cad-bim)" />
-                    <line x1="-10" y1="0" x2="38" y2="0" stroke="var(--cad-bim)" stroke-width="0.8" />
-                    <text x="6" y="-2">+3,150</text>
+                  <g transform="translate(362,232)" font-family="IBM Plex Mono" font-size="8.2" fill="var(--cad-bim)">
+                    <polygon points="0,0 -4.5,-6.5 4.5,-6.5" fill="var(--cad-bim)" />
+                    <line x1="-10" y1="0" x2="44" y2="0" stroke="var(--cad-bim)" stroke-width="0.85" />
+                    <text x="7" y="-2.5">+3,150</text>
                   </g>
                 </g>
 
                 <!-- 5. .NET / LISP AUTOCÍMKÉZÉS -->
                 <g id="layer-auto" class="cad-layer">
-                  <g font-family="IBM Plex Mono" font-size="7.8" font-weight="500">
-                    <polyline points="125,168 118,187 82,187" fill="none" stroke="var(--cad-auto)" stroke-width="0.9" />
-                    <circle cx="125" cy="168" r="2" fill="var(--cad-auto)" />
-                    <rect x="82" y="187" width="84" height="16" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
-                    <text x="88" y="198" fill="var(--cad-auto)">IT-F01-01..04</text>
+                  <g font-family="IBM Plex Mono" font-size="8.4" font-weight="500">
+                    <polyline points="218,196 210,217 172,217" fill="none" stroke="var(--cad-auto)" stroke-width="0.95" />
+                    <circle cx="218" cy="196" r="2.2" fill="var(--cad-auto)" />
+                    <rect x="172" y="217" width="90" height="18" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
+                    <text x="179" y="229" fill="var(--cad-auto)">IT-F01-01..04</text>
 
-                    <polyline points="408,104 400,121 350,121" fill="none" stroke="var(--cad-auto)" stroke-width="0.9" />
-                    <circle cx="408" cy="104" r="2" fill="var(--cad-auto)" />
-                    <rect x="350" y="121" width="88" height="16" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
-                    <text x="356" y="132" fill="var(--cad-auto)">TJR-H01-01..04</text>
+                    <polyline points="500,134 492,151 440,151" fill="none" stroke="var(--cad-auto)" stroke-width="0.95" />
+                    <circle cx="500" cy="134" r="2.2" fill="var(--cad-auto)" />
+                    <rect x="440" y="151" width="96" height="18" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
+                    <text x="447" y="163" fill="var(--cad-auto)">TJR-H01-01..04</text>
 
-                    <polyline points="602,220 602,232 536,232" fill="none" stroke="var(--cad-auto)" stroke-width="0.9" />
-                    <circle cx="602" cy="220" r="2" fill="var(--cad-auto)" />
-                    <rect x="536" y="232" width="136" height="16" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
-                    <text x="542" y="243" fill="var(--cad-auto)">BOQ: 148 m OM4 + 24p</text>
+                    <polyline points="694,248 694,262 624,262" fill="none" stroke="var(--cad-auto)" stroke-width="0.95" />
+                    <circle cx="694" cy="248" r="2.2" fill="var(--cad-auto)" />
+                    <rect x="624" y="262" width="144" height="18" fill="var(--cad-tag-bg)" stroke="var(--cad-auto)" stroke-width="1" />
+                    <text x="631" y="274" fill="var(--cad-auto)">BOQ: 148 m OM4 + 24p</text>
                   </g>
                 </g>
 
-                <!-- Bal alsó miniatűr jelmagyarázat + léptékvonalzó (0–1–2 m) -->
-                <g transform="translate(36, 304)" font-family="IBM Plex Mono" font-size="7.3" fill="var(--cad-muted)">
+                <!-- Bal alsó miniatűr jelmagyarázat + léptékvonalzó (0 – 1 – 2 m) -->
+                <g transform="translate(46, 356)" font-family="IBM Plex Mono" font-size="8.4" fill="var(--cad-muted)">
                   <text x="0" y="0" font-weight="600" fill="var(--cad-ink)">JELMAGYARÁZAT:</text>
-                  <!-- Miniatűr szimbólumok -->
-                  <line x1="0" y1="12" x2="16" y2="12" stroke="var(--cad-it)" stroke-width="1.6" />
-                  <text x="21" y="14.5">Kábeltálca / IT</text>
 
-                  <circle cx="106" cy="12" r="4" fill="none" stroke="var(--cad-fire)" stroke-width="1.1" />
-                  <line x1="103" y1="9" x2="109" y2="15" stroke="var(--cad-fire)" stroke-width="1" />
-                  <text x="115" y="14.5">TJR-hurok</text>
+                  <line x1="0" y1="15" x2="18" y2="15" stroke="var(--cad-it)" stroke-width="1.8" />
+                  <text x="24" y="18">IT / Kábeltálca</text>
 
-                  <rect x="172" y="8" width="8" height="8" fill="none" stroke="var(--cad-dc)" stroke-width="1.1" />
-                  <text x="184" y="14.5">42U Rack</text>
+                  <circle cx="128" cy="15" r="4.5" fill="none" stroke="var(--cad-fire)" stroke-width="1.2" />
+                  <line x1="125" y1="12" x2="131" y2="18" stroke="var(--cad-fire)" stroke-width="1" />
+                  <text x="138" y="18">TJR-hurok</text>
 
-                  <rect x="234" y="8" width="8" height="8" fill="none" stroke="var(--cad-bim)" stroke-width="1.1" />
-                  <text x="246" y="14.5">BIM-áttörés</text>
+                  <rect x="206" y="10.5" width="9" height="9" fill="none" stroke="var(--cad-dc)" stroke-width="1.2" />
+                  <text x="220" y="18">DC-rack (42U)</text>
 
-                  <rect x="312" y="8" width="8" height="8" fill="none" stroke="var(--cad-auto)" stroke-width="1.1" />
-                  <text x="324" y="14.5">.NET/LISP</text>
+                  <rect x="308" y="10.5" width="9" height="9" fill="none" stroke="var(--cad-bim)" stroke-width="1.2" />
+                  <text x="322" y="18">BIM-áttörés</text>
 
-                  <!-- Méretarányos 0–1–2 m léptékvonalzó (1 m = 25 px) -->
-                  <g transform="translate(0, 26)">
-                    <rect x="0" y="0" width="25" height="4" fill="var(--cad-ink)" stroke="var(--cad-ink)" stroke-width="0.6" />
-                    <rect x="25" y="0" width="25" height="4" fill="none" stroke="var(--cad-ink)" stroke-width="0.6" />
-                    <text x="0" y="13">0</text>
-                    <text x="22" y="13">1</text>
-                    <text x="47" y="13">2 m (M 1:100)</text>
-                    <text x="128" y="13" fill="var(--cad-muted)">* Anonimizált sematikus példa</text>
+                  <rect x="404" y="10.5" width="9" height="9" fill="none" stroke="var(--cad-auto)" stroke-width="1.2" />
+                  <text x="418" y="18">.NET / LISP</text>
+
+                  <!-- Méretarányos 0 – 1 – 2 m léptékvonalzó (1 m = 25 px) -->
+                  <g transform="translate(0, 32)">
+                    <rect x="0" y="0" width="25" height="5" fill="var(--cad-ink)" stroke="var(--cad-ink)" stroke-width="0.6" />
+                    <rect x="25" y="0" width="25" height="5" fill="none" stroke="var(--cad-ink)" stroke-width="0.6" />
+                    <text x="0" y="16">0</text>
+                    <text x="22" y="16">1</text>
+                    <text x="47" y="16">2 m (M 1:100)</text>
+                    <text x="142" y="16" fill="var(--cad-muted)">* Anonimizált sematikus példa – nem éles kiviteli terv.</text>
                   </g>
                 </g>
 
                 <!-- Jobb alsó sarokbélyegző (A3-EQ) -->
-                <g transform="translate(466, 304)">
-                  <rect width="270" height="62" fill="var(--cad-title-bg)" stroke="var(--cad-ink)" stroke-width="1" />
-                  <line x1="0" y1="22" x2="270" y2="22" stroke="var(--cad-ink)" stroke-width="0.7" />
-                  <line x1="0" y1="42" x2="270" y2="42" stroke="var(--cad-ink)" stroke-width="0.7" />
-                  <line x1="168" y1="22" x2="168" y2="62" stroke="var(--cad-ink)" stroke-width="0.7" />
-                  <line x1="222" y1="22" x2="222" y2="62" stroke="var(--cad-ink)" stroke-width="0.7" />
+                <g transform="translate(612, 354)">
+                  <rect width="320" height="78" fill="var(--cad-title-bg)" stroke="var(--cad-ink)" stroke-width="1.1" />
+                  <line x1="0" y1="26" x2="320" y2="26" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="0" y1="52" x2="320" y2="52" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="202" y1="26" x2="202" y2="78" stroke="var(--cad-ink)" stroke-width="0.8" />
+                  <line x1="264" y1="26" x2="264" y2="78" stroke="var(--cad-ink)" stroke-width="0.8" />
                   <g font-family="IBM Plex Mono" fill="var(--cad-ink)">
-                    <text x="8" y="14.5" font-size="8.2" font-weight="700" letter-spacing="0.04em">CAD/BIM SÉMANÉZET • REV 03</text>
-                    <text x="8" y="34.5" font-size="7.2" fill="var(--cad-muted)">SZAKÁG: GYENGEÁRAM</text>
-                    <text x="174" y="34.5" font-size="7.2" fill="var(--cad-muted)">M 1:100</text>
-                    <text x="228" y="34.5" font-size="7.2" fill="var(--cad-muted)">A3-EQ</text>
-                    <text x="8" y="54.5" font-size="7.2" font-weight="600">TERVEZŐ: DONÁT (DWG/RVT)</text>
-                    <text x="174" y="54.5" font-size="7.2" fill="var(--cad-muted)">LAP 01</text>
-                    <text x="228" y="54.5" font-size="7.2" fill="var(--cad-muted)">2026</text>
+                    <text x="10" y="17" font-size="9.5" font-weight="700" letter-spacing="0.04em">CAD/BIM SÉMANÉZET • REV 02</text>
+                    <text x="10" y="42" font-size="8.2" fill="var(--cad-muted)">SZAKÁG: GYENGEÁRAM</text>
+                    <text x="210" y="42" font-size="8.2" fill="var(--cad-muted)">M 1:100</text>
+                    <text x="272" y="42" font-size="8.2" fill="var(--cad-muted)">A3-EQ</text>
+                    <text x="10" y="68" font-size="8.2" font-weight="600">TERVEZŐ: DONÁT (DWG/RVT)</text>
+                    <text x="210" y="68" font-size="8.2" fill="var(--cad-muted)">LAP 01</text>
+                    <text x="272" y="68" font-size="8.2" fill="var(--cad-muted)">2026</text>
                   </g>
                 </g>
 
                 <!-- Élő AutoCAD hajszálkereszt (hover) -->
                 <g id="cad-crosshair" class="pointer-events-none" opacity="0">
-                  <line id="cad-ch-v" x1="0" y1="24" x2="0" y2="366" stroke="var(--accent)" stroke-width="0.6" stroke-dasharray="3 3" />
-                  <line id="cad-ch-h" x1="24" y1="0" x2="736" y2="0" stroke="var(--accent)" stroke-width="0.6" stroke-dasharray="3 3" />
-                  <rect id="cad-ch-box" x="-3" y="-3" width="6" height="6" fill="none" stroke="var(--accent)" stroke-width="0.9" />
+                  <line id="cad-ch-v" x1="0" y1="28" x2="0" y2="432" stroke="var(--accent)" stroke-width="0.65" stroke-dasharray="3 3" />
+                  <line id="cad-ch-h" x1="28" y1="0" x2="932" y2="0" stroke="var(--accent)" stroke-width="0.65" stroke-dasharray="3 3" />
+                  <rect id="cad-ch-box" x="-3.5" y="-3.5" width="7" height="7" fill="none" stroke="var(--accent)" stroke-width="1" />
                 </g>
               </svg>
             </div>
 
             <!-- Rétegállapot-sáv + Élő koordináta-kijelző -->
-            <div class="mt-3 pt-2.5 border-t rule-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono ink-muted">
+            <div class="mt-auto pt-3 border-t rule-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono ink-muted">
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span>AKTÍV: <strong id="cad-active-count" class="accent-text">5 / 5</strong></span>
-                <span>PARANCS: <strong id="cad-last-cmd" class="ink-text">LAYON: ALL</strong></span>
-                <span class="hidden sm:inline">KOORD: <strong id="cad-coords" class="ink-text">X: 0 mm | Y: 0 mm</strong></span>
+                <span>AKTÍV RÉTEGEK: <strong id="cad-active-count" class="accent-text">5 / 5</strong></span>
+                <span>UTOLSÓ PARANCS: <strong id="cad-last-cmd" class="ink-text">LAYON: ALL</strong></span>
+                <span class="hidden sm:inline"><strong id="cad-coords" class="ink-text">X: --- mm | Y: --- mm</strong></span>
               </div>
               <div class="flex items-center gap-1.5 no-print">
                 <button type="button" id="cad-all-on" class="px-2 py-0.5 rounded-[2px] sheet-alt border rule-border hover-accent-border transition ink-text">Összes be</button>
@@ -875,13 +882,13 @@
       <div id="subsystem-detail-panel" class="print-card draft-frame sheet p-5 sm:p-6"></div>
     </section>
 
-    <!-- ==================== 4. SZEKCIÓ 02: AUTOMATIZÁLÁS & TERVMELLÉKLETEK ==================== -->
+    <!-- ==================== 4. SZEKCIÓ 02: AUTOMATIZÁCIÓS ÖKOSZISZTÉMA & TERVMELLÉKLETEK ==================== -->
     <section id="automatizalas" class="scroll-mt-24 reveal">
       <div class="mb-6 pb-4 border-b rule-strong-border">
-        <div class="sheet-index mb-1"><span>[02]</span><span class="ink-subtle">// Automatizálási ökoszisztéma</span></div>
+        <div class="sheet-index mb-1"><span>[02]</span><span class="ink-subtle">// Automatizációs ökoszisztéma</span></div>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight ink-text print-text-dark">Automatizálás és tervmellékletek</h2>
         <p class="text-sm sm:text-base ink-muted mt-1.5 max-w-2xl print-text-muted">
-          Adatbázis-alapú tervezési szemlélet: a rajzi elemekből és Excel/VBA-sablonokból egységes, revíziókövethető anyagkimutatások és mellékletek készülnek.
+          Adatbázis-alapú tervezési szemlélet: a rajzi elemekből és Excel/VBA-sablonokból egységes, revíziókövethető anyagkimutatások és tervmellékletek készülnek.
         </p>
       </div>
 
@@ -899,11 +906,11 @@
         <div class="print-card sheet p-5">
           <div class="font-mono text-[11px] accent-text mb-2 border-b rule-border pb-1.5">03 // Dokumentáció</div>
           <h3 class="font-bold ink-text text-sm mb-1.5">Tervmellékletek és számítások</h3>
-          <p class="text-xs ink-muted leading-relaxed">Kamera-, tűzjelző- és IT-listák, kábelmátrix RACK-vizualizációval, akkumulátor- és videótárhely-kalkuláció.</p>
+          <p class="text-xs ink-muted leading-relaxed">Kameraelhelyezési táblázat, tűzjelző hurokkimutatás és vezérlési mátrix, IT-végpontleltár, kábelmátrix RACK-vizualizációval, akkumulátor- és videótárhely-kalkuláció.</p>
         </div>
         <div class="print-card sheet p-5">
           <div class="font-mono text-[11px] accent-text mb-2 border-b rule-border pb-1.5">04 // Szabvány</div>
-          <h3 class="font-bold ink-text text-sm mb-1.5">Blokkmátrix és Revit-familyk</h3>
+          <h3 class="font-bold ink-text text-sm mb-1.5">Blokkmátrix és Revit familyk</h3>
           <p class="text-xs ink-muted leading-relaxed">Egységesített dinamikus AutoCAD-blokkok és paraméteres 3D Revit-családfájlok projekteken átívelően.</p>
         </div>
       </div>
@@ -913,7 +920,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b rule-border">
           <h3 class="text-sm sm:text-base font-bold ink-text font-mono uppercase tracking-wide">Anonimizált tervmelléklet-minták</h3>
           <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-muted">
-            Statikus szerkezeti előnézet
+            Anonimizált mintaadatok
           </span>
         </div>
         <div id="deliverable-tabs" class="flex flex-wrap gap-1.5 mb-4 no-print"></div>
@@ -935,14 +942,15 @@
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 6. SZEKCIÓ 04: SZAKMAI TAPASZTALAT ==================== -->
+    <!-- ==================== 6. SZEKCIÓ 04: SZAKMAI TAPASZTALAT & ESZKÖZTÁR ==================== -->
     <section id="tapasztalat" class="scroll-mt-24 reveal">
       <div class="mb-6 pb-4 border-b rule-strong-border">
-        <div class="sheet-index mb-1"><span>[04]</span><span class="ink-subtle">// Szakmai tapasztalat</span></div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight ink-text print-text-dark">Munkakör és feladatkörök</h2>
+        <div class="sheet-index mb-1"><span>[04]</span><span class="ink-subtle">// Szakmai tapasztalat és eszköztár</span></div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight ink-text print-text-dark">Munkakör, feladatkörök és eszköztár</h2>
       </div>
 
-      <div class="print-card draft-frame sheet overflow-hidden">
+      <!-- Kibontható tapasztalati blokk (alapértelmezésben nyitva) -->
+      <div class="print-card draft-frame sheet overflow-hidden mb-6">
         <button id="exp-accordion-btn" type="button" aria-expanded="true" aria-controls="exp-accordion-content"
                 class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover-sheet-row transition">
           <div class="space-y-1">
@@ -950,8 +958,10 @@
               <h3 class="text-lg sm:text-xl font-bold ink-text">Gyengeáramú tervező gyakornok</h3>
               <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono uppercase tracking-wider accent-bg-soft accent-text border accent-border">Aktuális</span>
             </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm ink-muted">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm ink-muted">
               <span class="font-medium ink-text">Tervezőiroda</span>
+              <span>•</span>
+              <span>Jelenlegi pozíció</span>
             </div>
           </div>
           <svg id="exp-chevron" class="w-5 h-5 ink-muted shrink-0 transition-transform duration-200 rotate-180 no-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -961,6 +971,43 @@
 
         <div id="exp-accordion-content" class="accordion-content px-6 pb-6 pt-4 border-t rule-border">
           <ul id="exp-list" class="divide-y divide-[var(--rule)]"></ul>
+        </div>
+      </div>
+
+      <!-- Kompakt Műszaki eszköztár (HR és szakmai gyorsáttekintés) -->
+      <div class="print-card sheet p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b rule-border">
+          <h3 class="text-sm font-bold ink-text font-mono uppercase tracking-wide">Műszaki eszköztár – HR és szakmai gyorsáttekintés</h3>
+          <span class="font-mono text-[10px] ink-subtle">3 FŐ TERÜLET</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 sheet-alt border rule-border">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider accent-text font-semibold mb-2">01 // Tervezés és BIM</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">AutoCAD</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Autodesk Revit</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">BIM-koordináció</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Revit familyk</span>
+            </div>
+          </div>
+          <div class="p-4 sheet-alt border rule-border">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider accent-text font-semibold mb-2">02 // Automatizálás és fejlesztés</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">C# / .NET AutoCAD API</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">AutoLISP</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Excel VBA</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">AI-munkafolyamatok</span>
+            </div>
+          </div>
+          <div class="p-4 sheet-alt border rule-border">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider accent-text font-semibold mb-2">03 // Dokumentáció és szabványok</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">BOQ és kábelmátrix</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Műszaki számítások</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">MS Office</span>
+              <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">MSZ EN / OTSZ / TIA-942</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -976,24 +1023,20 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5">
             <div class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold pb-2 mb-3 border-b rule-border">
-              Végzettség és képesítés
+              Végzettség
             </div>
             <dl class="divide-y divide-[var(--rule)] text-sm">
-              <div class="py-2.5 flex justify-between gap-4">
+              <div class="py-3 flex justify-between gap-4">
                 <dt class="font-mono text-xs uppercase ink-muted shrink-0">Intézmény</dt>
                 <dd class="font-semibold ink-text text-right">Óbudai Egyetem</dd>
               </div>
-              <div class="py-2.5 flex justify-between gap-4">
+              <div class="py-3 flex justify-between gap-4">
                 <dt class="font-mono text-xs uppercase ink-muted shrink-0">Végzettség</dt>
                 <dd class="font-semibold ink-text text-right">Villamosmérnök (BSc)</dd>
               </div>
-              <div class="py-2.5 flex justify-between gap-4">
+              <div class="py-3 flex justify-between gap-4">
                 <dt class="font-mono text-xs uppercase ink-muted shrink-0">Szakirány</dt>
                 <dd class="ink-text text-right">Infokommunikációs technológiák</dd>
-              </div>
-              <div class="py-2.5 flex justify-between gap-4">
-                <dt class="font-mono text-xs uppercase ink-muted shrink-0">Egyéb</dt>
-                <dd class="ink-text text-right">Angol nyelvvizsga • B kategóriás jogosítvány</dd>
               </div>
             </dl>
           </div>
@@ -1001,20 +1044,20 @@
           <div class="lg:col-span-7">
             <div class="draft-frame sheet-alt border rule-strong-border p-5 sm:p-6">
               <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b rule-border">
-                <span class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold">Kiemelt szakdolgozat</span>
-                <span class="font-mono text-[10px] ink-subtle">ARCHÍV // BSc</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider accent-text font-semibold">Szakdolgozat</span>
+                <span class="font-mono text-[10px] ink-subtle">VILLAMOSMÉRNÖK BSc</span>
               </div>
               <h4 class="text-lg sm:text-xl font-bold ink-text mb-2.5">
                 „Bank székházának gyengeáramú rendszereinek tervezése”
               </h4>
               <p class="text-sm ink-muted leading-relaxed mb-4">
-                Magas biztonsági fokozatú iroda- és pénzintézeti székház komplex gyengeáramú infrastruktúrájának átfogó tervezése: a strukturált hálózattól és a redundáns adatközponti elvektől kezdve a biztonságtechnikai (beléptető, CCTV, behatolásjelző) és életvédelmi (tűzjelző, vészhangosítás) rendszerek épületfelügyelettel (BMS) összekapcsolt működéséig.
+                Magas biztonsági követelményű pénzintézeti központ integrált gyengeáramú koncepciója: tűzjelző, beléptető, CCTV, behatolásjelző, strukturált hálózat és redundáns gerinchálózati megoldások átfogó mérnöki tervezése.
               </p>
               <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Tűzjelző és vészhangosítás</span>
                 <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Beléptető és behatolásjelző</span>
                 <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">CCTV és strukturált hálózat</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Tűzjelző és hangosítás</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">BMS és redundáns DC-elvek</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet border rule-border ink-text">Redundáns gerinchálózat</span>
               </div>
             </div>
           </div>
@@ -1022,18 +1065,16 @@
       </div>
     </section>
 
-    <!-- ==================== 8. SZEKCIÓ 06: ALAPSZINTŰ HÁTTÉRISMERETEK (FELTUNINGOLVA) ==================== -->
+    <!-- ==================== 8. SZEKCIÓ 06: ALAPSZINTŰ HÁTTÉRISMERETEK ==================== -->
     <section id="kiegeszito" class="scroll-mt-24 reveal">
-      <!-- Szekció fejléc + őszinte szintskála magyarázat -->
       <div class="mb-6 pb-4 border-b rule-strong-border flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-3xl">
-          <div class="sheet-index mb-1"><span>06 // KIEGÉSZÍTŐ PROFIL • TÁRSTERÜLETEK</span></div>
+          <div class="sheet-index mb-1"><span>[06]</span><span class="ink-subtle">// Kiegészítő profil • Társterületek</span></div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight ink-text print-text-dark">Alapszintű háttérismeretek</h2>
           <p class="text-sm sm:text-base ink-muted mt-1.5 leading-relaxed print-text-muted">
-            A fő gyengeáramú tervezői és automatizálási feladataim mellett az alábbi IT- és hálózati területeken rendelkezem alapszintű, gyakorlati tájékozódást segítő ismeretekkel – ezek megkönnyítik az egyeztetést a hálózati és biztonságtechnikai szakágakkal.
+            A fő gyengeáramú tervezői és automatizálási feladataim mellett az alábbi IT- és hálózati területeken rendelkezem alapszintű, kiegészítő ismeretekkel – ezek segítik a társszakági egyeztetést és a rendszerszintű gondolkodást.
           </p>
         </div>
-        <!-- Inline szintskála jelmagyarázat -->
         <div class="inline-flex items-center gap-2.5 px-3 py-2 rounded-[2px] sheet border rule-border self-start lg:self-auto shrink-0">
           <div class="flex items-center gap-0.5" aria-hidden="true">
             <span class="w-2 h-2.5 accent-bg"></span>
@@ -1042,11 +1083,11 @@
             <span class="w-2 h-2.5 border rule-border"></span>
             <span class="w-2 h-2.5 border rule-border"></span>
           </div>
-          <span class="text-[10.5px] font-mono ink-muted">ALAPSZINT (2/5) – Rendszerszemlélet, alapbeállítások és társszakági egyeztetés</span>
+          <span class="text-[10.5px] font-mono ink-muted">ALAPSZINT (2 / 5) – Kiegészítő tájékozódás</span>
         </div>
       </div>
 
-      <!-- Interaktív "Fizikai rétegtől a logikai rétegig" (L1 → L2/L3 → Biztonság) jellánc-híd -->
+      <!-- Interaktív L1 → L2/L3 → Biztonság jellánc-híd -->
       <div class="print-card sheet p-4 sm:p-5 mb-5">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b rule-border">
           <div class="flex items-center gap-2">
@@ -1060,7 +1101,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2 items-stretch">
-          <!-- Fő szakterület (L1) -->
           <div class="p-3 rounded-[2px] sheet-alt border rule-strong-border flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="text-[10px] font-mono uppercase tracking-wider accent-text font-semibold">Fő szakterület</span>
@@ -1069,7 +1109,6 @@
             <div class="text-xs font-bold ink-text leading-snug">Passzív gyengeáram és RACK (tervezés)</div>
           </div>
 
-          <!-- Kiegészítő 01: Aktív eszközök (L2) -->
           <button type="button" data-bridge="active-dev"
                   class="bridge-node text-left p-3 rounded-[2px] sheet border rule-border hover-accent-border flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1 mb-1">
@@ -1079,7 +1118,6 @@
             <div class="text-xs font-bold ink-text leading-snug">Aktív eszközök és PoE</div>
           </button>
 
-          <!-- Kiegészítő 02: Hálózatkonfiguráció (L2/L3) -->
           <button type="button" data-bridge="net-conf"
                   class="bridge-node text-left p-3 rounded-[2px] sheet border rule-border hover-accent-border flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1 mb-1">
@@ -1089,7 +1127,6 @@
             <div class="text-xs font-bold ink-text leading-snug">Hálózatkonfiguráció és VLAN</div>
           </button>
 
-          <!-- Kiegészítő 03: Kiberbiztonság (SEC) -->
           <button type="button" data-bridge="cyber-sec"
                   class="bridge-node text-left p-3 rounded-[2px] sheet border rule-border hover-accent-border flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1 mb-1">
@@ -1100,22 +1137,20 @@
           </button>
         </div>
 
-        <!-- Alsó dinamikus státuszsáv -->
         <div id="bridge-status-bar" class="mt-3 pt-2.5 border-t rule-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
           <span id="bridge-takeaway" class="ink-text">Válassz ki egy réteget vagy kártyát a kapcsolódó gyengeáramú alrendszerek kiemeléséhez.</span>
-          <span id="bridge-systems" class="ink-muted">Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető, BMS, Adatközponti RACK</span>
+          <span id="bridge-systems" class="ink-muted">Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető (ACS), BMS, Adatközpont</span>
         </div>
       </div>
 
-      <!-- 3 továbbfejlesztett műszaki specifikációs kártya -->
+      <!-- 3 műszaki specifikációs kártya -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- Kártya A: Hálózatkonfiguráció -->
+        <!-- REF-06A: Hálózatkonfiguráció -->
         <article data-supp-card="net-conf" class="supp-card print-card sheet flex flex-col justify-between cursor-pointer">
           <div>
-            <!-- Felső referencia-sáv -->
             <div class="px-5 py-2.5 sheet-alt border-b rule-border flex items-center justify-between gap-2">
               <span class="font-mono text-[10.5px] font-bold accent-text">REF-06A</span>
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">ALAPSZINT • HÁTTÉRISMERET</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">ALAPSZINT • KIEGÉSZÍTŐ</span>
             </div>
 
             <div class="p-5">
@@ -1129,7 +1164,6 @@
                   </span>
                   <h3 class="text-base font-bold ink-text">Hálózatkonfiguráció</h3>
                 </div>
-                <!-- 5 blokkos szintmérő (2/5) -->
                 <div class="flex flex-col items-end shrink-0">
                   <div class="flex items-center gap-0.5" aria-label="Szint: 2 az 5-ből">
                     <span class="w-2 h-2.5 accent-bg"></span>
@@ -1138,19 +1172,19 @@
                     <span class="w-2 h-2.5 border rule-border"></span>
                     <span class="w-2 h-2.5 border rule-border"></span>
                   </div>
-                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAP • 2/5</span>
+                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAPSZINT • 2 / 5</span>
                 </div>
               </div>
 
               <p class="text-xs sm:text-[13px] ink-muted leading-relaxed mb-4">
-                IPv4 alhálózatok és címzés alapjai, hálózati szegmentálás (VLAN-ok logikai elválasztása CCTV, beléptető, BMS és irodai LAN között), alapvető DHCP-, DNS- és routing-összefüggések értelmezése.
+                IP-címzés, alhálózatok, VLAN-szegmentálás alapjai és hálózati topológiák értelmezése a gyengeáramú alrendszerek (CCTV, beléptető, BMS, irodai LAN) logikai elkülönítéséhez.
               </p>
 
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">IPv4 / Subnetting</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">IP-címzés</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Alhálózatok</span>
                 <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">VLAN-szegmentálás</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">DHCP / DNS</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Topológia</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Topológiák</span>
               </div>
             </div>
           </div>
@@ -1158,17 +1192,17 @@
           <div class="px-5 py-3.5 sheet-alt border-t rule-border">
             <div class="font-mono text-[10px] uppercase tracking-wider accent-text font-semibold mb-1">Tervezői hasznosulás</div>
             <p class="text-xs ink-text leading-relaxed">
-              Pontosabb IT-végpontleltárak, logikai portcsoportosítás és hatékonyabb egyeztetés a hálózati mérnökökkel.
+              Pontosabb strukturált hálózati és gerinckábel-tervezés, gördülékenyebb egyeztetés IT-mérnökökkel.
             </p>
           </div>
         </article>
 
-        <!-- Kártya B: Aktív eszközök konfigurációja -->
+        <!-- REF-06B: Aktív eszközök konfigurációja -->
         <article data-supp-card="active-dev" class="supp-card print-card sheet flex flex-col justify-between cursor-pointer">
           <div>
             <div class="px-5 py-2.5 sheet-alt border-b rule-border flex items-center justify-between gap-2">
               <span class="font-mono text-[10.5px] font-bold accent-text">REF-06B</span>
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">ALAPSZINT • HÁTTÉRISMERET</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] sheet border rule-border ink-muted">ALAPSZINT • KIEGÉSZÍTŐ</span>
             </div>
 
             <div class="p-5">
@@ -1190,19 +1224,19 @@
                     <span class="w-2 h-2.5 border rule-border"></span>
                     <span class="w-2 h-2.5 border rule-border"></span>
                   </div>
-                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAP • 2/5</span>
+                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAPSZINT • 2 / 5</span>
                 </div>
               </div>
 
               <p class="text-xs sm:text-[13px] ink-muted leading-relaxed mb-4">
-                Menedzselt switch-ek és routerek alapszintű beállítása (webes és CLI-felület), access és trunk portok szerepe, PoE / PoE+ teljesítménykeret-szemlélet, valamint alapvető kapcsolati hibakeresés (<code class="font-mono text-[11px] ink-text">ping</code>, <code class="font-mono text-[11px] ink-text">traceroute</code>).
+                L2/L3 switchek, PoE-portkiosztás, alapvető router- és access point beállítások, valamint a portbiztonság alapjainak ismerete.
               </p>
 
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Switch / Router alapok</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">PoE / PoE+ keret</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Access / Trunk port</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">CLI / Hibakeresés</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">L2/L3 switchek</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">PoE-portkiosztás</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Router / AP alapok</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Portbiztonság</span>
               </div>
             </div>
           </div>
@@ -1210,12 +1244,12 @@
           <div class="px-5 py-3.5 sheet-alt border-t rule-border">
             <div class="font-mono text-[10px] uppercase tracking-wider accent-text font-semibold mb-1">Tervezői hasznosulás</div>
             <p class="text-xs ink-text leading-relaxed">
-              Valósághűbb RACK-kiosztás, átláthatóbb patch panel–switch párosítás és pontosabb PoE-terhelés becslése.
+              Valós PoE-teljesítménykeretek, RACK-elhelyezés és uplink-igények pontosabb figyelembevétele a tervezés során.
             </p>
           </div>
         </article>
 
-        <!-- Kártya C: Kiberbiztonság -->
+        <!-- REF-06C: Kiberbiztonság -->
         <article data-supp-card="cyber-sec" class="supp-card print-card sheet flex flex-col justify-between cursor-pointer">
           <div>
             <div class="px-5 py-2.5 sheet-alt border-b rule-border flex items-center justify-between gap-2">
@@ -1242,18 +1276,18 @@
                     <span class="w-2 h-2.5 border rule-border"></span>
                     <span class="w-2 h-2.5 border rule-border"></span>
                   </div>
-                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAP • 2/5</span>
+                  <span class="font-mono text-[9.5px] ink-subtle mt-1">ALAPSZINT • 2 / 5</span>
                 </div>
               </div>
 
               <p class="text-xs sm:text-[13px] ink-muted leading-relaxed mb-4">
-                Épületautomatikai és biztonságtechnikai (OT/IoT) hálózatok alapszintű védelmi elvei, a fizikai és logikai biztonság kapcsolata, jogosultságkezelés, alapértelmezett hozzáférések és a hálózati elkülönítés jelentősége.
+                Hálózati szegmentáció, alapvető hozzáférés-kezelés, valamint a fizikai és logikai biztonság kapcsolódási pontjai CCTV-, beléptető- és BMS-rendszereknél.
               </p>
 
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">OT / IoT szemlélet</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Hálózati elkülönítés</span>
-                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Hozzáférés-védelem</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Szegmentáció</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Hozzáférés-kezelés</span>
+                <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">CCTV / ACS / BMS</span>
                 <span class="px-2 py-0.5 rounded-[2px] text-[10px] font-mono sheet-alt border rule-border ink-text">Fizikai–logikai kapocs</span>
               </div>
             </div>
@@ -1262,17 +1296,17 @@
           <div class="px-5 py-3.5 sheet-alt border-t rule-border">
             <div class="font-mono text-[10px] uppercase tracking-wider accent-text font-semibold mb-1">Tervezői hasznosulás</div>
             <p class="text-xs ink-text leading-relaxed">
-              Biztonságtudatos tervezési gondolkodás banki, adatközponti és vállalati gyengeáramú rendszereknél.
+              Biztonságtudatos gyengeáramú architektúra és elkülönített alrendszeri hálózatok megértése.
             </p>
           </div>
         </article>
       </div>
 
-      <!-- Kompakt műszaki megjegyzés sor -->
+      <!-- MEGJEGYZÉS 06.1 -->
       <div class="mt-4 px-4 py-3 sheet-alt border rule-border flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs">
         <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider accent-text shrink-0">MEGJEGYZÉS 06.1</span>
         <p class="ink-muted leading-relaxed">
-          A fenti területek kiegészítő, alapszintű kompetenciák, amelyeket az elsődleges villamosmérnöki és gyengeáramú tervezői munkám mellett folyamatosan bővítek a komplex, társszakágakkal összehangolt rendszerszemlélet érdekében.
+          Elsődleges szakmai fókuszom a gyengeáramú CAD/BIM-tervezés és a mérnöki automatizálás; a fenti területeken alapszintű, kiegészítő ismeretekkel rendelkezem, amelyek javítják a társszakágakkal való együttműködést.
         </p>
       </div>
     </section>
@@ -1288,7 +1322,7 @@
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3 text-sm font-mono">
             <span class="px-3 py-1.5 rounded-[2px] sheet-alt border rule-strong-border ink-text">donat768@gmail.com</span>
-            <span class="text-xs ink-muted">• Budapest</span>
+            <span class="text-xs ink-muted">• Budapest • Hibrid / irodai együttműködés</span>
           </div>
         </div>
 
@@ -1302,12 +1336,16 @@
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-sm font-semibold sheet border rule-strong-border ink-text hover-sheet-alt transition">
             <span>E-mail másolása</span>
           </button>
+          <button id="btn-contact-print" type="button"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-sm font-semibold sheet border rule-border ink-muted hover-ink-border hover-sheet-alt transition">
+            <span>Oldal nyomtatása / mentése PDF-ként</span>
+          </button>
         </div>
       </div>
 
       <footer class="mt-8 pt-5 border-t rule-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs ink-muted">
-        <span>© 2026 Donát – Villamosmérnök • Gyengeáramú tervező gyakornok</span>
-        <span class="font-mono no-print">Gyorskeresés: Ctrl+K • Nyomtatás: Ctrl+P</span>
+        <span>© 2026 Donát • Villamosmérnöki szakmai portfólió</span>
+        <a href="#attekintes" class="font-mono hover:text-[var(--accent)] transition no-print">Ugrás az oldal tetejére ↑</a>
       </footer>
     </section>
   </main>
@@ -1357,7 +1395,7 @@
           short: "Réz- és optikai gerinchálózat, rendezők és munkaállomás-végpontok tervezése.",
           scope: "Irodaépületi és adatközponti réz (Cat6A/Cat7), valamint optikai (OM4/OS2) gerinchálózatok, patch panelek portkiosztása és elosztói rendezők tervezése.",
           deliverables: "IT-végpontleltár, kábelmátrix, elvi hálózati topológia, rack-szekrények elrendezési tervei.",
-          standards: "Tipikus szabványi háttér: MSZ EN 50173, MSZ EN 50174"
+          standards: "MSZ EN 50173 / 50174"
         },
         {
           id: "fire",
@@ -1366,25 +1404,25 @@
           short: "Érzékelőhurkok, riasztási vezérlések és tűzeseti vezérlési mátrix.",
           scope: "Címezhető hurkok kiosztása, érzékelők és kézi jelzésadók elhelyezése, valamint tűzvédelmi vezérlések (szellőzés, lift, ajtóoldás) összehangolása.",
           deliverables: "Hurokkimutatás, tűzeseti vezérlési mátrix, huroksémák, akkumulátorok méretezési melléklete.",
-          standards: "Tipikus szabványi háttér: MSZ EN 54, OTSZ"
+          standards: "MSZ EN 54, OTSZ"
         },
         {
           id: "acs",
           code: "ACS",
-          name: "Beléptetőrendszer",
+          name: "Beléptető rendszer (ACS)",
           short: "Kártyaolvasók, mágneszárak és vészkijárati logika tervezése.",
           scope: "Biztonsági zónák kialakítása, ajtóvezérlők, olvasók és elektromágneses zárak bekötése tűzjelző vésznyitási kapcsolatokkal.",
           deliverables: "Ajtókiosztási táblázat, elvi beléptetési sémarajz, vezérlőszekrény-dokumentáció.",
-          standards: "Tipikus szabványi háttér: MSZ EN 60839-11"
+          standards: "MSZ EN 60839-11"
         },
         {
           id: "cctv",
           code: "CCTV",
-          name: "CCTV megfigyelőrendszer",
+          name: "Videómegfigyelő rendszer (CCTV)",
           short: "Kameraelhelyezés, látószög- és tárhelytervezés.",
           scope: "IP-kamerarendszerek tervezése belső és külső terekbe, PoE-tápellátás, hálózati sávszélesség- és megőrzési időn alapuló tárhelytervezés.",
           deliverables: "Kameraelhelyezési táblázat, látószögtervek, videótárhely-összesítő riport.",
-          standards: "Tipikus szabványi háttér: MSZ EN 62676"
+          standards: "MSZ EN 62676"
         },
         {
           id: "ids",
@@ -1393,25 +1431,25 @@
           short: "Nyitás- és mozgásérzékelők, zónakiosztás és védelmi körök.",
           scope: "Irodai és kiemelt biztonságú helyiségek többszintű védelme, érzékelőkiosztás, kezelőegységek és átjelzési útvonalak tervezése.",
           deliverables: "Zónalista, alaprajzi telepítési tervek, elvi összekapcsolási sémarajz.",
-          standards: "Tipikus szabványi háttér: MSZ EN 50131"
+          standards: "MSZ EN 50131"
         },
         {
           id: "pava",
           code: "PA-VA",
-          name: "Hangosítás / PA-VA",
+          name: "Hangosítás és vészhangosítás (PA-VA)",
           short: "Vészhangosítás, hangosítási zónák és beszédérthetőség.",
           scope: "Evakuációs és háttérhangosítási rendszerek tervezése, 100 V-os hangszóróvonalak és tűzjelzővel integrált vészüzemi vezérlés.",
           deliverables: "Hangosítási zónatérkép, erősítőkiosztás, kábelezési és blokkséma.",
-          standards: "Tipikus szabványi háttér: MSZ EN 54-16 / 54-24"
+          standards: "MSZ EN 54-16 / 54-24"
         },
         {
           id: "bms",
           code: "BMS",
-          name: "Épületfelügyelet / BMS",
+          name: "Épületfelügyeleti rendszer (BMS)",
           short: "Terepi I/O pontok, mérőórák és kommunikációs protokollok.",
           scope: "Épületautomatikai adatpontok gyengeáramú bekötése, fogyasztásmérők, valamint gépészeti és villamos interfészek kommunikációs hálózatának előkészítése.",
           deliverables: "Adatpontlista-előkészítés, kommunikációs gerincvonalak, szakági interfészséma.",
-          standards: "Tipikus szabványi háttér: ISO 16484 (BACnet / Modbus)"
+          standards: "ISO 16484"
         },
         {
           id: "dc",
@@ -1420,16 +1458,16 @@
           short: "Rack-kiosztás, kábelútvonalak és redundancia.",
           scope: "Szerverszobai rack-szekrények U-kiosztása, különválasztott gyenge- és erősáramú kábelutak, valamint redundáns (A/B) összeköttetések tervezése.",
           deliverables: "Rack-elrendezési rajzok, Excel-kábelmátrix, anyagkimutatás (BOQ).",
-          standards: "Tipikus szabványi háttér: TIA-942, MSZ EN 50600"
+          standards: "TIA-942, MSZ EN 50600"
         },
         {
           id: "co",
           code: "CO",
-          name: "CO-érzékelő és garázsszellőztető rendszer",
+          name: "Szén-monoxid-érzékelő rendszer (CO)",
           short: "Parkolóházi és mélygarázsi CO-érzékelés, szellőzésvezérlés.",
           scope: "Szén-monoxid-érzékelők elhelyezése, fokozatos elszívásvezérlési kapcsolatok, optikai-akusztikus jelzők és figyelmeztető táblák tervezése.",
           deliverables: "Garázsszinti érzékelőterv, szellőzésvezérlési séma, zónakimutatás.",
-          standards: "Tipikus szabványi háttér: OTSZ, MSZ EN 50545"
+          standards: "MSZ EN 50545"
         }
       ],
 
@@ -1440,57 +1478,56 @@
           desc: "Anonimizált minta: CAD/BIM-attribútumokból kigyűjtött CCTV-telepítési és műszaki adatlista.",
           headers: ["ID", "Zóna", "Típus", "Szerelési mag.", "PoE", "Látószög", "Megjegyzés"],
           rows: [
-            ["CAM-01", "Főbejárat", "4 MP Dome", "3,0 m", "6,5 W", "98°", "Bejárati irány"],
-            ["CAM-02", "Közlekedő É", "4 MP Bullet", "2,8 m", "8,2 W", "84°", "Folyosó tengely"],
-            ["CAM-03", "Szerverszoba", "2 MP Fisheye", "2,7 m", "7,0 W", "180°", "Belépési pont"],
-            ["CAM-04", "Mélygarázs", "8 MP LPR", "2,4 m", "11,5 W", "42°", "Rendszámolvasás"]
+            ["CAM-01-01", "Főbejárat", "4 MP Dome", "3,0 m", "6,5 W (PoE+)", "98°", "Bejárati irány"],
+            ["CAM-01-02", "Közlekedő É", "4 MP Bullet", "2,8 m", "8,2 W (PoE+)", "84°", "Folyosó tengely"],
+            ["CAM-01-03", "Szerverszoba", "2 MP Fisheye", "2,7 m", "7,0 W (PoE)", "180°", "Belépési pont"],
+            ["CAM-02-01", "Mélygarázs", "8 MP LPR", "2,4 m", "11,5 W (PoE+)", "42°", "Rendszámolvasás"]
           ]
         },
         {
           id: "deliv-fire",
           label: "Tűzjelző hurok és vezérlési mátrix",
           desc: "Anonimizált minta: címezhető tűzjelző hurokkimutatás és ok-okozati vezérlési kapcsolatok.",
-          headers: ["Hurok", "Cím", "Eszköz", "Helyiség", "Szellőzés", "Lift", "Beléptető"],
+          headers: ["Hurok", "Cím", "Eszköz", "Helyiség", "Lift", "Ajtó mágneszár", "Szellőzés / PA-VA"],
           rows: [
-            ["H01", "01–18", "Optikai füst", "Irodatér 1. em.", "Zóna 1 zár", "Fsz. kivétel", "Ajtóoldás"],
-            ["H01", "19–20", "Kézi jelzésadó", "Lépcsőház", "Zóna 1 zár", "Fsz. kivétel", "Ajtóoldás"],
-            ["H02", "01–08", "ASD / optikai", "DC-01", "Gázoltó reteszelés", "–", "Zsilipnyitás"],
-            ["H03", "01–14", "Hőérzékelő", "Mélygarázs", "Jet-fan 100%", "Fsz. parkolás", "Garázskapu"]
+            ["H01", "01–18", "Optikai füst", "Irodatér 1. em.", "Fsz. kivétel", "Ajtóoldás", "Zóna 1 zár / PA-VA"],
+            ["H01", "19–20", "Kézi jelzésadó", "Lépcsőház", "Fsz. kivétel", "Ajtóoldás", "Általános riasztás"],
+            ["H02", "01–08", "ASD / optikai", "DC-01", "–", "Zsilipnyitás", "Gázoltó reteszelés"],
+            ["H03", "01–14", "Hőérzékelő", "Mélygarázs", "Fsz. parkolás", "Garázskapu", "Jet-fan 100%"]
           ]
         },
         {
           id: "deliv-it",
-          label: "IT-végpontleltár",
-          desc: "Anonimizált minta: végpontazonosítók, patch panel portkiosztások és becsült kábelhosszak.",
-          headers: ["Végpont-ID", "Patch panel", "Port", "Aljzattípus", "Kábelhossz (~m)", "VLAN / Zóna"],
+          label: "IT-végpontleltár és kábelmátrix",
+          desc: "Anonimizált minta: végpontkódok, patch panel portkiosztások, kábeltípusok és RACK U-pozíciók.",
+          headers: ["Kábel / Végpont", "Forrás", "Cél", "Kábeltípus", "Hossz", "RACK / U-pozíció"],
           rows: [
-            ["IT-F01-01A", "PP-01", "P01", "2×RJ45 Cat6A", "28 m", "VLAN 10 (Iroda)"],
-            ["IT-F01-01B", "PP-01", "P02", "2×RJ45 Cat6A", "28 m", "VLAN 10 (Iroda)"],
-            ["IT-AP-03", "PP-02", "P14", "1×RJ45 Cat6A", "34 m", "VLAN 20 (Wi-Fi)"],
-            ["IT-CAM-04", "PP-02", "P18", "1×RJ45 Cat6A", "41 m", "VLAN 30 (CCTV)"]
+            ["FO-01", "R-01 / ODF-01", "R-02 / ODF-01", "12×OM4 multimode", "18 m", "R-01: 17U → R-02: 17U"],
+            ["IT-F01-01A", "R-01 / PP-01", "Iroda 101 – P01", "Cat6A S/FTP", "28 m", "R-01: 16U (P01)"],
+            ["IT-AP-03", "R-01 / PP-02", "Közlekedő – AP", "Cat6A S/FTP", "34 m", "R-01: 15U (P14)"],
+            ["BMS-01", "R-01 / BMS-GW", "Gépészet / CO", "RS485 / Modbus", "54 m", "R-01: 04U (COM1)"]
           ]
         },
         {
-          id: "deliv-cable",
-          label: "Kábelmátrix és RACK-kiosztás",
-          desc: "Anonimizált statikus minta a forrás, cél, kábeltípus és RACK-pozíció jelölések szerkezetéről.",
-          headers: ["Kábel-ID", "Forrás", "Cél", "Kábeltípus", "RACK-pozíció"],
+          id: "deliv-batt",
+          label: "Akkumulátorkapacitás-számítás",
+          desc: "Anonimizált mintasorok – tűzjelző és biztonságtechnikai tartalék áramforrások Excel-méretezése.",
+          headers: ["Rendszer", "Készenléti idő", "Riasztási idő", "Áramfelvétel (nyug./riaszt.)", "Szükséges kapacitás", "Választott akkumulátor"],
           rows: [
-            ["FO-01", "R-01 / ODF-01", "R-02 / ODF-01", "12×OM4 multimode", "17U → 17U"],
-            ["CU-104", "R-01 / PP-01", "Fsz. 104 – iroda", "Cat6A S/FTP", "16U (P01–P02)"],
-            ["PW-02", "R-01 / UPS", "R-01 / Core SW", "C13–C14 táp", "02U → 14U"],
-            ["BMS-01", "R-01 / BMS-GW", "Gépészet / CO", "RS485 / Modbus", "04U (COM1)"]
+            ["TJR központ H01–H02", "72 h", "0,5 h", "0,42 A / 1,85 A", "37,4 Ah (1,25×)", "2× 12 V / 40 Ah"],
+            ["Beléptető tápegység", "24 h", "–", "0,85 A / –", "24,5 Ah (1,20×)", "12 V / 26 Ah"],
+            ["BJR központ", "30 h", "0,5 h", "0,35 A / 1,10 A", "13,8 Ah (1,25×)", "12 V / 17 Ah"]
           ]
         },
         {
-          id: "deliv-calc",
-          label: "Akkumulátor- és tárhelyszámítás",
-          desc: "Statikus mintasorok – ezeket a táblázatokat a projektszintű Excel/VBA-eszközök állítják elő.",
-          headers: ["Melléklet típusa", "Minta paraméterek", "Összesített érték", "Megjegyzés"],
+          id: "deliv-storage",
+          label: "Videótárhely-kalkuláció",
+          desc: "Anonimizált mintasorok – kameraszám, felbontás, kodek és megőrzési idő alapján számított tárhelyigény.",
+          headers: ["Kameracsoport", "Darabszám", "Felbontás / Kodek", "Bitráta / kamera", "Megőrzési idő", "Nettó / RAID5 igény"],
           rows: [
-            ["Akkumulátorméretezési táblázat", "Tűzjelző központ, 72 h nyugalmi + 0,5 h riasztás", "2× 12 V / 40 Ah", "Excel-sablon kimenet"],
-            ["Akkumulátorméretezési táblázat", "Beléptető tápegység, 24 h áthidalás", "12 V / 26 Ah", "Excel-sablon kimenet"],
-            ["Videótárhely-összesítő riport", "24 db 4 MP H.265 kamera, 30 napos megőrzés", "RAID5-tárolópool", "Excel/VBA-riport"]
+            ["Belső Dome (iroda)", "16 db", "4 MP / H.265+", "2,8 Mbps", "30 nap (24 h)", "14,2 TB / 18,0 TB"],
+            ["Külső Bullet (perim.)", "6 db", "4 MP / H.265", "4,2 Mbps", "30 nap (24 h)", "8,0 TB / 10,0 TB"],
+            ["Mélygarázs LPR", "2 db", "8 MP / H.265", "6,5 Mbps", "30 nap (24 h)", "4,1 TB / 5,2 TB"]
           ]
         }
       ],
@@ -1502,7 +1539,7 @@
           category: ".NET / AutoLISP",
           badge: "Manuális rajzolás helyett automatizált futtatás",
           title: "Automatikus sorszámozó eszköz",
-          summary: "Végpontok, tűzjelző hurkok, érzékelők, kamerák és kábeljelölők automatikus sorszámozása elő- és utótaggal, kijelölési sorrend vagy útvonalkövetés (polyline) alapján.",
+          summary: "Végpontok, tűzjelző hurkok, érzékelők, kamerák és kábeljelölők automatikus sorszámozása elő- és utótaggal, kijelölési sorrend vagy útvonalkövetés alapján.",
           tech: [".NET", "AutoLISP", "AutoCAD API", "Attribútum-kezelés"],
           problem: "Nagy alapterületű irodaépületekben és garázsokban több száz végpont és érzékelő kézi átnevezése lassú, és egyetlen módosítás után végig kell futni az egész rajzon.",
           solution: "Olyan AutoLISP / .NET segédeszköz készült, amely kijelölési sorrend vagy útvonal (polyline) alapján beírja a formázott azonosítót (előtag, vezető nullák, utótag) a blokk attribútumába, és futás végén jelzi az esetleges duplikációkat.",
@@ -1560,7 +1597,7 @@ public void SetVisibilityState(BlockReference br, string targetState)
           category: ".NET / AutoLISP",
           badge: "Manuális rajzolás helyett automatizált futtatás",
           title: "Automatikus sémarajz-generátor",
-          summary: "Elvi kapcsolási rajzok, tűzjelző huroksémák, kamerarendszeri és hálózati topológiák automatikus felépítése strukturált Excel-adatbázisból.",
+          summary: "Elvi kapcsolási rajzok, tűzjelző huroksémák, kamerarendszeri és hálózati topológiák automatikus felépítése strukturált táblázatos adatbázisból.",
           tech: ["C# (.NET)", "AutoCAD API", "Excel-adatbázis", "Sémarajz"],
           problem: "A táblázatos eszközlisták és az elvi kapcsolási rajzok szétválása miatt minden bővítéskor vagy címzésmódosításkor duplán kell dolgozni.",
           solution: "Strukturált Excel-táblázatból beolvassa az eszközöket és a kapcsolatokat, majd automatikusan elrendezi a blokkokat rács- vagy fastruktúrában, megrajzolja az összekötő vonalakat és kábeljelöléseket, kitölti az attribútumokat, és tervlapkeretbe illeszti.",
@@ -1581,9 +1618,9 @@ foreach (var node in excelNodes.OrderBy(n => n.LoopId).ThenBy(n => n.Address))
         {
           id: "boq-excel",
           featured: false,
-          category: "Excel / VBA",
-          title: "Excel VBA / BOQ- és kábelmátrix-automatizálás",
-          summary: "Excel/VBA-alapú adatfeldolgozás, automatikus anyagkimutatás, kamera-, tűzjelző- és IT-táblázatok, valamint Excel-alapú kábelmátrix RACK-vizualizációval.",
+          category: "Excel VBA / BOQ",
+          title: "Adatbázis-alapú BOQ- és kábelmátrix-rendszer",
+          summary: "Excel/VBA-alapú automatikus anyagkimutatás, kábelmátrix RACK-vizualizációval, valamint akkumulátor- és videótárhely-számítási munkafüzetek.",
           tech: ["Excel VBA", "BOQ", "Kábelmátrix", "Tervmellékletek"],
           problem: "Több alrendszer tervmellékleteinek kézi összesítése során könnyen keletkeznek eltérések a rajzi darabszámok és a költségvetés között.",
           solution: "VBA-makrókkal automatizált munkafüzetek, amelyek a nyers exportokból egységes anyagkimutatást (BOQ), kamera-, tűzjelző- és IT-listákat, valamint RACK-összesítő kábelmátrixot generálnak.",
@@ -1597,18 +1634,18 @@ Sub BuildBoqSummary()
         key = Trim(Cells(r, 2).Value) ' Eszköztípus
         If Len(key) > 0 Then dict(key) = dict(key) + 1
     Next r
-    ' Összesítés kiírása a BOQ-munkalapra...
+    ' Összesítés kiírása a BOQ-munkalapra
 End Sub`
         },
         {
           id: "revit-bim",
           featured: false,
-          category: "CAD / BIM",
-          title: "Multi-szektoros gyengeáramú tervezés és Revit BIM-familyk",
-          summary: "Adatközpontok, irodaépületek, bankfiókok, benzinkutak és egyetemek koncepció-, kiviteli és gyártmánytervei, valamint szabványosított 3D Revit-familyk és blokkmátrix.",
+          category: "BIM / Tervezés",
+          title: "Többszektoros gyengeáramú tervezés és BIM-koordináció",
+          summary: "Adatközpontok, irodaépületek, bankfiókok, benzinkutak és egyetemek 3D BIM-modelljei, valamint szabványosított blokkmátrix és Revit familyk.",
           tech: ["AutoCAD", "Autodesk Revit", "BIM 3D", "5 szektor"],
           problem: "Az eltérő létesítménytípusokban szigorú rendelkezésre állási, biztonsági és szakági ütközésmentességi elvárások érvényesülnek, miközben a blokkok és BIM-elemek egységessége kulcsfontosságú.",
-          solution: "Részvétel a gyengeáramú rendszerek műszaki előkészítésében, 3D modellek karbantartásában, valamint egységes paraméter- és elnevezési konvenció kialakítása AutoCAD-blokkmátrixhoz és Revit-familykhez.",
+          solution: "Részvétel a gyengeáramú rendszerek műszaki előkészítésében, 3D modellek karbantartásában, valamint egységes paraméter- és elnevezési konvenció kialakítása AutoCAD-blokkmátrixhoz és Revit familykhez.",
           impact: "Gördülékenyebb 3D-koordináció és megbízhatóbb mennyiségi alapadatok a koncepciótól a kivitelezési támogatásig.",
           codeLang: null,
           code: null
@@ -1617,10 +1654,10 @@ End Sub`
           id: "ai-workflow",
           featured: false,
           category: "AI / Folyamat",
-          title: "AI-alapú mérnöki dokumentáció- és adatfeldolgozás",
-          summary: "Ismétlődő műszaki leírások ellenőrzésének, táblázatos adatkinyerésnek és adminisztratív feladatoknak a gyorsítása AI-eszközök integrálásával, emberi mérnöki kontroll mellett.",
+          title: "AI-alapú műszaki dokumentáció- és kiírás-elemző munkafolyamat",
+          summary: "Ismétlődő műszaki leírások ellenőrzésének, táblázatos adatkinyerésnek és adminisztratív feladatoknak a gyorsítása AI-eszközök integrálásával, szigorú mérnöki kontroll mellett.",
           tech: ["AI-eszközök", "MS Office", "Dokumentáció", "Adatkinyerés"],
-          problem: "A műszaki adatlapok, leírások és projektdokumentációk átnézése és strukturálása sok ismétlődő adminisztratív időt köt le.",
+          problem: "A műszaki adatlapok, kiírások és projektdokumentációk átnézése és strukturálása sok ismétlődő adminisztratív időt köt le.",
           solution: "AI-támogatott munkafolyamatok beépítése a dokumentumok előzetes rendszerezésébe és keresztellenőrzésébe, ahol a végső műszaki döntés és validáció mindig mérnöki kontroll alatt marad.",
           impact: "Kevesebb ismétlődő adminisztráció, több idő a tényleges tervezési feladatokra.",
           codeLang: null,
@@ -1630,28 +1667,28 @@ End Sub`
 
       responsibilities: [
         { tag: "Tervezés", text: "Adatközpontok, irodaépületek, bankfiókok, benzinkutak és egyetemek gyengeáramú rendszereinek tervezésében, műszaki előkészítésében és kivitelezési támogatásában való részvétel." },
-        { tag: "CAD / BIM", text: "Koncepciótervek, kiviteli és gyártmánytervek készítése, felülvizsgálata és karbantartása AutoCAD- és Revit-környezetben." },
+        { tag: "CAD / BIM", text: "Koncepció-, kiviteli és gyártmánytervek készítése, felülvizsgálata és karbantartása AutoCAD és Revit környezetben." },
         { tag: ".NET / LISP", text: "AutoCAD-alapú tervezési folyamatok automatizálása és egyedi mérnöki eszközök fejlesztése .NET és AutoLISP technológiák alkalmazásával." },
-        { tag: "BIM 3D", text: "BIM-alapú munkafolyamatok támogatása Revit-környezetben, 3D modellek létrehozása és módosítása." },
-        { tag: "Excel / VBA", text: "Műszaki adatok feldolgozása, elemzése és automatizált kezelése Microsoft Excel- és Visual Basic (VBA)-alapú megoldások segítségével." },
-        { tag: "Dokumentáció", text: "Műszaki számítások, anyagkimutatások és projektdokumentációk készítése." },
+        { tag: "BIM 3D", text: "BIM-alapú munkafolyamatok támogatása Revit környezetben, 3D modellek létrehozása és módosítása." },
+        { tag: "Excel / VBA", text: "Műszaki adatok feldolgozása, elemzése és automatizált kezelése Microsoft Excel és Visual Basic (VBA) alapú megoldások segítségével." },
+        { tag: "Dokumentáció", text: "Műszaki számítások, anyagkimutatások (BOQ) és projektdokumentációk készítése." },
         { tag: "AI-integráció", text: "AI-alapú megoldások integrálása ismétlődő mérnöki és adminisztratív feladatok automatizálására." },
         { tag: "Koordináció", text: "Folyamatos együttműködés tervezőmérnökökkel, projektvezetőkkel és alvállalkozókkal a projektek műszaki követelményeinek teljesítése érdekében." },
-        { tag: "MS Office", text: "Magas szintű Microsoft Office ismeretek alkalmazása műszaki, dokumentációs és projektkoordinációs feladatok támogatására." }
+        { tag: "MS Office", text: "Magas szintű Microsoft Office ismeretek alkalmazása műszaki dokumentációs, adatfeldolgozási és projektkoordinációs feladatok támogatására." }
       ],
 
       bridgeMeta: {
         "active-dev": {
-          takeaway: "L2 // Aktív eszközök: pontosabb RACK U-kiosztás, patch panel–switch párosítás és PoE+ teljesítménykeret.",
-          systems: "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető, Adatközponti RACK"
+          takeaway: "L2 // Aktív eszközök: valós PoE-teljesítménykeretek, RACK-elhelyezés és uplink-igények pontosabb tervezése.",
+          systems: "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető (ACS), Adatközpont"
         },
         "net-conf": {
-          takeaway: "L2/L3 // Hálózatkonfiguráció: tiszta VLAN-szegmentálás és átlátható IT-végpontleltár a társszakágak között.",
-          systems: "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető, BMS"
+          takeaway: "L2/L3 // Hálózatkonfiguráció: pontosabb strukturált hálózati tervezés és tiszta VLAN-szegmentálás.",
+          systems: "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető (ACS), BMS"
         },
         "cyber-sec": {
-          takeaway: "SEC // Kiberbiztonsági szemlélet: fizikai és logikai védelem összhangja, OT/IoT alrendszerek elkülönítése.",
-          systems: "Kapcsolódó alrendszerek: Beléptető, Behatolásjelző, CCTV, BMS, Adatközponti RACK"
+          takeaway: "SEC // Kiberbiztonsági szemlélet: fizikai és logikai védelem összhangja, elkülönített alrendszeri hálózatok.",
+          systems: "Kapcsolódó alrendszerek: Beléptető (ACS), Behatolásjelző, CCTV, BMS, Adatközpont"
         }
       }
     };
@@ -1703,8 +1740,8 @@ End Sub`
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
-      document.getElementById("icon-sun").classList.toggle("hidden", !isDark);
-      document.getElementById("icon-moon").classList.toggle("hidden", isDark);
+      document.getElementById("icon-sun")?.classList.toggle("hidden", !isDark);
+      document.getElementById("icon-moon")?.classList.toggle("hidden", isDark);
       showToast(isDark ? "Sötét mód (grafit modelspace) aktiválva" : "Világos mód (műszaki rajzlap) aktiválva");
     }
 
@@ -1744,7 +1781,7 @@ End Sub`
             <span class="px-2 py-0.5 rounded-[2px] text-xs font-mono font-semibold accent-bg">${active.code}</span>
             <h3 class="text-lg font-bold ink-text">${active.name}</h3>
           </div>
-          <span class="text-[11px] font-mono ink-muted">${active.standards}</span>
+          <span class="text-[11px] font-mono ink-muted">Szabványi háttér: ${active.standards}</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="p-4 border rule-border sheet-alt">
@@ -1801,7 +1838,7 @@ End Sub`
     }
 
     function renderProjects() {
-      const categories = ["Összes", ".NET / AutoLISP", "Excel / VBA", "CAD / BIM", "AI / Folyamat"];
+      const categories = ["Összes", ".NET / AutoLISP", "Excel VBA / BOQ", "BIM / Tervezés", "AI / Folyamat"];
       const filterBar = document.getElementById("project-filters");
       const grid = document.getElementById("projects-grid");
       if (!filterBar || !grid) return;
@@ -1874,8 +1911,10 @@ End Sub`
 
     function openCaseModal(id) {
       const p = PORTFOLIO_DATA.projects.find(item => item.id === id);
-      if (!p) return;
       const body = document.getElementById("case-modal-body");
+      const modal = document.getElementById("case-modal");
+      if (!p || !body || !modal) return;
+
       body.innerHTML = `
         <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono font-semibold accent-bg">${p.category}</span>
         <h3 class="text-xl sm:text-2xl font-bold ink-text mt-3 mb-2 pr-10">${p.title}</h3>
@@ -1890,14 +1929,14 @@ End Sub`
             <p class="text-sm ink-text leading-relaxed">${p.solution}</p>
           </div>
           <div class="p-4 border accent-border accent-bg-soft">
-            <div class="text-[10.5px] font-mono uppercase tracking-wider accent-text font-semibold mb-1">03 // Munkafolyamat-hatás</div>
+            <div class="text-[10.5px] font-mono uppercase tracking-wider accent-text font-semibold mb-1">03 // Mérnöki hatás</div>
             <p class="text-sm ink-text leading-relaxed">${p.impact}</p>
           </div>
           ${p.code ? `
             <div class="overflow-hidden border rule-strong-border" style="background-color:#111417;">
               <div class="px-4 py-2 border-b border-[#2B3137] flex items-center justify-between text-[11px] font-mono text-[#C8CDD3]" style="background-color:#181C20;">
                 <span>${p.codeLang}</span>
-                <span class="text-[#868E96]">Csak szerkezeti minta</span>
+                <span class="text-[#868E96]">Anonimizált szerkezeti minta</span>
               </div>
               <pre class="p-4 overflow-x-auto text-[11px] leading-relaxed font-mono text-[#EAE8E1]"><code>${p.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
             </div>
@@ -1907,14 +1946,10 @@ End Sub`
           ${p.tech.map(t => `<span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono sheet-alt border rule-border ink-muted">${t}</span>`).join("")}
         </div>
       `;
-      const modal = document.getElementById("case-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
 
-    // =========================================================================
-    // SZEKCIÓ 06: INTERAKTÍV JELLÁNC-HÍD ÉS KÁRTYA ÖSSZEKAPCSOLÁS
-    // =========================================================================
     function updateBridgeSelection(key) {
       activeBridgeKey = (activeBridgeKey === key) ? null : key;
 
@@ -1938,26 +1973,23 @@ End Sub`
         systemsEl.textContent = meta.systems;
       } else {
         takeawayEl.textContent = "Válassz ki egy réteget vagy kártyát a kapcsolódó gyengeáramú alrendszerek kiemeléséhez.";
-        systemsEl.textContent = "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető, BMS, Adatközponti RACK";
+        systemsEl.textContent = "Kapcsolódó alrendszerek: Strukturált hálózat, CCTV, Beléptető (ACS), BMS, Adatközpont";
       }
     }
 
-    // =========================================================================
-    // PARANCSPALETTA (Ctrl+K)
-    // =========================================================================
     function getCommands() {
       const base = [
         { label: "Ugrás: Áttekintés", action: () => scrollToSection("#attekintes") },
         { label: "Ugrás: Alrendszerek (9 gyengeáramú rendszer)", action: () => scrollToSection("#alrendszerek") },
         { label: "Ugrás: Automatizálás és tervmellékletek", action: () => scrollToSection("#automatizalas") },
         { label: "Ugrás: Fejlesztések és esettanulmányok", action: () => scrollToSection("#fejlesztesek") },
-        { label: "Ugrás: Szakmai tapasztalat", action: () => scrollToSection("#tapasztalat") },
+        { label: "Ugrás: Szakmai tapasztalat és eszköztár", action: () => scrollToSection("#tapasztalat") },
         { label: "Ugrás: Tanulmányok és szakdolgozat", action: () => scrollToSection("#szakdolgozat") },
         { label: "Ugrás: Alapszintű háttérismeretek", action: () => scrollToSection("#kiegeszito") },
         { label: "Ugrás: Kapcsolat", action: () => scrollToSection("#kapcsolat") },
         { label: "Téma váltása (sötét / világos mód)", action: () => toggleTheme() },
         { label: `E-mail másolása (${PORTFOLIO_DATA.email})`, action: () => copyText(PORTFOLIO_DATA.email, "E-mail cím vágólapra másolva!") },
-        { label: "Nyomtatás / PDF-önéletrajz", action: () => window.print() }
+        { label: "Nyomtatás / mentés PDF-ként", action: () => window.print() }
       ];
       const devCmds = PORTFOLIO_DATA.projects.map(p => ({
         label: `Fejlesztés: ${p.title} (${p.category})`,
@@ -1972,9 +2004,10 @@ End Sub`
 
     function openCmdModal() {
       const m = document.getElementById("cmd-modal");
+      const inp = document.getElementById("cmd-input");
+      if (!m || !inp) return;
       m.classList.remove("hidden");
       m.classList.add("flex");
-      const inp = document.getElementById("cmd-input");
       inp.value = "";
       cmdSelectedIdx = 0;
       renderCmdList("");
@@ -1983,6 +2016,7 @@ End Sub`
 
     function closeCmdModal() {
       const m = document.getElementById("cmd-modal");
+      if (!m) return;
       m.classList.add("hidden");
       m.classList.remove("flex");
     }
@@ -1992,6 +2026,7 @@ End Sub`
       filteredCmds = getCommands().filter(c => c.label.toLowerCase().includes(q));
       if (cmdSelectedIdx >= filteredCmds.length) cmdSelectedIdx = 0;
       const list = document.getElementById("cmd-list");
+      if (!list) return;
       list.innerHTML = filteredCmds.length
         ? filteredCmds.map((c, idx) => `
             <button type="button" data-idx="${idx}"
@@ -2012,16 +2047,13 @@ End Sub`
       });
     }
 
-    // =========================================================================
-    // INICIALIZÁLÁS
-    // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       renderSubsystems();
       renderDeliverables();
       renderProjects();
       renderResponsibilities();
 
-      // CAD rétegkezelő kapcsolók
+      // CAD rétegkezelő
       const cadBtns = document.querySelectorAll("#cad-toggles .cad-btn");
       function setCadLayerState(btn, isOn) {
         btn.classList.toggle("active", isOn);
@@ -2050,7 +2082,7 @@ End Sub`
         updateCadCounter("LAYISO: GYA");
       });
 
-      // CAD SVG élő hajszálkereszt + X/Y mm koordináta (1 px = 40 mm, origó: 68, 276)
+      // CAD SVG élő hajszálkereszt + X/Y mm koordináta (1 px = 40 mm, origó: 160, 304)
       const cadSvg = document.getElementById("cad-svg");
       const cadCh = document.getElementById("cad-crosshair");
       const cadChV = document.getElementById("cad-ch-v");
@@ -2060,18 +2092,18 @@ End Sub`
       if (cadSvg && cadCh) {
         cadSvg.addEventListener("mousemove", e => {
           const rect = cadSvg.getBoundingClientRect();
-          const svgX = ((e.clientX - rect.left) / rect.width) * 760;
-          const svgY = ((e.clientY - rect.top) / rect.height) * 390;
-          if (svgX >= 24 && svgX <= 736 && svgY >= 24 && svgY <= 366) {
+          const svgX = ((e.clientX - rect.left) / rect.width) * 960;
+          const svgY = ((e.clientY - rect.top) / rect.height) * 460;
+          if (svgX >= 28 && svgX <= 932 && svgY >= 28 && svgY <= 432) {
             cadCh.setAttribute("opacity", "1");
             cadChV.setAttribute("x1", svgX);
             cadChV.setAttribute("x2", svgX);
             cadChH.setAttribute("y1", svgY);
             cadChH.setAttribute("y2", svgY);
-            cadChBox.setAttribute("x", svgX - 3);
-            cadChBox.setAttribute("y", svgY - 3);
-            const mmX = Math.round((svgX - 68) * 40);
-            const mmY = Math.round((276 - svgY) * 40);
+            cadChBox.setAttribute("x", svgX - 3.5);
+            cadChBox.setAttribute("y", svgY - 3.5);
+            const mmX = Math.round((svgX - 160) * 40);
+            const mmY = Math.round((304 - svgY) * 40);
             if (cadCoords) cadCoords.textContent = `X: ${mmX} mm | Y: ${mmY} mm`;
           } else {
             cadCh.setAttribute("opacity", "0");
@@ -2079,6 +2111,7 @@ End Sub`
         });
         cadSvg.addEventListener("mouseleave", () => {
           cadCh.setAttribute("opacity", "0");
+          if (cadCoords) cadCoords.textContent = "X: --- mm | Y: --- mm";
         });
       }
 
@@ -2096,8 +2129,8 @@ End Sub`
 
       // Mobil menü
       const mobileMenu = document.getElementById("mobile-menu");
-      document.getElementById("btn-mobile-menu").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-      document.querySelectorAll(".mobile-nav-link").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+      document.getElementById("btn-mobile-menu")?.addEventListener("click", () => mobileMenu?.classList.toggle("hidden"));
+      document.querySelectorAll(".mobile-nav-link").forEach(a => a.addEventListener("click", () => mobileMenu?.classList.add("hidden")));
 
       // Tapasztalat accordion
       const expAccordionBtn = document.getElementById("exp-accordion-btn");
@@ -2113,19 +2146,20 @@ End Sub`
       }
 
       // Gombok
-      document.getElementById("btn-theme-toggle").addEventListener("click", toggleTheme);
-      document.getElementById("btn-print-cv").addEventListener("click", () => window.print());
-      document.getElementById("btn-hero-print").addEventListener("click", () => window.print());
-      document.getElementById("btn-mobile-print").addEventListener("click", () => { mobileMenu.classList.add("hidden"); window.print(); });
-      document.getElementById("btn-hero-copy").addEventListener("click", () => copyText(PORTFOLIO_DATA.email, "E-mail cím vágólapra másolva!"));
-      document.getElementById("btn-contact-copy").addEventListener("click", () => copyText(PORTFOLIO_DATA.email, "E-mail cím vágólapra másolva!"));
+      document.getElementById("btn-theme-toggle")?.addEventListener("click", toggleTheme);
+      document.getElementById("btn-print-cv")?.addEventListener("click", () => window.print());
+      document.getElementById("btn-hero-print")?.addEventListener("click", () => window.print());
+      document.getElementById("btn-contact-print")?.addEventListener("click", () => window.print());
+      document.getElementById("btn-mobile-print")?.addEventListener("click", () => { mobileMenu?.classList.add("hidden"); window.print(); });
+      document.getElementById("btn-hero-copy")?.addEventListener("click", () => copyText(PORTFOLIO_DATA.email, "E-mail cím vágólapra másolva!"));
+      document.getElementById("btn-contact-copy")?.addEventListener("click", () => copyText(PORTFOLIO_DATA.email, "E-mail cím vágólapra másolva!"));
 
       // Esettanulmány modal bezárás
-      document.getElementById("btn-case-close").addEventListener("click", () => {
-        document.getElementById("case-modal").classList.add("hidden");
-        document.getElementById("case-modal").classList.remove("flex");
+      document.getElementById("btn-case-close")?.addEventListener("click", () => {
+        document.getElementById("case-modal")?.classList.add("hidden");
+        document.getElementById("case-modal")?.classList.remove("flex");
       });
-      document.getElementById("case-modal").addEventListener("click", e => {
+      document.getElementById("case-modal")?.addEventListener("click", e => {
         if (e.target.id === "case-modal") {
           e.target.classList.add("hidden");
           e.target.classList.remove("flex");
@@ -2133,35 +2167,37 @@ End Sub`
       });
 
       // Parancspaletta
-      document.getElementById("btn-cmd-open").addEventListener("click", openCmdModal);
-      document.getElementById("btn-mobile-cmd").addEventListener("click", () => { mobileMenu.classList.add("hidden"); openCmdModal(); });
-      document.getElementById("cmd-modal").addEventListener("click", e => { if (e.target.id === "cmd-modal") closeCmdModal(); });
+      document.getElementById("btn-cmd-open")?.addEventListener("click", openCmdModal);
+      document.getElementById("btn-mobile-cmd")?.addEventListener("click", () => { mobileMenu?.classList.add("hidden"); openCmdModal(); });
+      document.getElementById("cmd-modal")?.addEventListener("click", e => { if (e.target.id === "cmd-modal") closeCmdModal(); });
       const cmdInp = document.getElementById("cmd-input");
-      cmdInp.addEventListener("input", e => { cmdSelectedIdx = 0; renderCmdList(e.target.value); });
-      cmdInp.addEventListener("keydown", e => {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, filteredCmds.length);
-          renderCmdList(cmdInp.value);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          cmdSelectedIdx = (cmdSelectedIdx - 1 + filteredCmds.length) % Math.max(1, filteredCmds.length);
-          renderCmdList(cmdInp.value);
-        } else if (e.key === "Enter" && filteredCmds[cmdSelectedIdx]) {
-          e.preventDefault();
-          closeCmdModal();
-          filteredCmds[cmdSelectedIdx].action();
-        }
-      });
+      if (cmdInp) {
+        cmdInp.addEventListener("input", e => { cmdSelectedIdx = 0; renderCmdList(e.target.value); });
+        cmdInp.addEventListener("keydown", e => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, filteredCmds.length);
+            renderCmdList(cmdInp.value);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            cmdSelectedIdx = (cmdSelectedIdx - 1 + filteredCmds.length) % Math.max(1, filteredCmds.length);
+            renderCmdList(cmdInp.value);
+          } else if (e.key === "Enter" && filteredCmds[cmdSelectedIdx]) {
+            e.preventDefault();
+            closeCmdModal();
+            filteredCmds[cmdSelectedIdx].action();
+          }
+        });
+      }
 
-      // Scroll-spy & progress bar
+      // Scroll-spy és görgetési sáv
       const progressBar = document.getElementById("scroll-progress");
       const sections = document.querySelectorAll("section[id]");
       const navLinks = document.querySelectorAll("#desktop-nav-links .nav-link");
       window.addEventListener("scroll", () => {
         const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+        if (progressBar) progressBar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
 
         let current = "";
         sections.forEach(sec => {
@@ -2185,11 +2221,11 @@ End Sub`
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
           const m = document.getElementById("cmd-modal");
-          m.classList.contains("hidden") ? openCmdModal() : closeCmdModal();
+          m?.classList.contains("hidden") ? openCmdModal() : closeCmdModal();
         } else if (e.key === "Escape") {
           closeCmdModal();
-          document.getElementById("case-modal").classList.add("hidden");
-          document.getElementById("case-modal").classList.remove("flex");
+          document.getElementById("case-modal")?.classList.add("hidden");
+          document.getElementById("case-modal")?.classList.remove("flex");
         }
       });
     });
